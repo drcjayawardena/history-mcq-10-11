@@ -120,7 +120,16 @@ header p{margin:8px 0 0;color:#d4eef0;max-width:60ch}
 .rv .y{color:var(--bad)}.rv .c{color:var(--ok);font-weight:700}
 .rv small{color:var(--mute)}
 canvas#cf{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:9}
-@media(max-width:640px){.hd{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.rtop{grid-template-columns:1fr}.ring{width:140px;height:140px}.leaf{padding-left:50px}.qleaf{border-radius:28px/60px}}
+@media(max-width:640px){.hd{grid-template-columns:1fr;gap:14px}.opts{grid-template-columns:1fr}.rtop{grid-template-columns:1fr;gap:12px}.ring{width:140px;height:140px}.leaf{padding:16px 18px 16px 48px;gap:8px}.leaf::before,.leaf::after{left:18px}.leaf h3{font-size:19px}.qleaf{border-radius:24px/50px;padding:22px 18px 20px 46px}.qleaf::before,.qleaf::after{left:16px;width:13px;height:13px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.st{min-width:0;padding:8px 10px}.st b{font-size:22px}.st span{font-size:12px}
+header.band{padding-bottom:46px}header p{font-size:15px}
+.ctrl{gap:12px}.ctrl>div{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.seg button{padding:8px 13px}
+.tabs .tab{flex:1}
+.qtop{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin:-10px 0 10px;gap:8px}
+.qt{order:-1;flex:1 0 100%;font-size:15px}.x{min-width:40px;min-height:40px}.pill{padding:5px 11px;font-size:14px}
+.prog{margin-bottom:14px}.opt{min-height:56px;padding:12px 14px;font-size:16px}.hint{display:none}
+.fb{padding:14px 16px}.btns .go{flex:1 1 100%;text-align:center}
+body.inquiz header p,body.inquiz header .stats{display:none}body.inquiz header.band{padding-top:16px;padding-bottom:40px}body.inquiz header h1{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -488,7 +497,7 @@ function start(key){let pool,title;
  let list=shuf(pool);if(cfg.cnt)list=list.slice(0,cfg.cnt);
  Q={key,title,qs:list.map(build),i:0,score:0,pts:0,streak:0,best:0,fifty:1,log:[],mode:cfg.mode,done:false};
  show('quiz');render();scrollTo(0,0)}
-function show(v){['home','quiz','res'].forEach(x=>$('#'+x).style.display=x===v?'block':'none')}
+function show(v){['home','quiz','res'].forEach(x=>$('#'+x).style.display=x===v?'block':'none');document.body.classList.toggle('inquiz',v==='quiz')}
 const KEYS=['1','2','3','4'];
 function render(){clearInterval(timer);const q=Q.qs[Q.i],it=BYID[q.id];Q.done=false;
  $('#qtitle').innerHTML=esc(Q.title)+'<small>'+(Q.mode==='t'?'කාලය සහිත ක්‍රමය':'පුහුණු ක්‍රමය')+'</small>';
@@ -517,7 +526,7 @@ function answer(k){if(Q.done)return;Q.done=true;clearInterval(timer);const q=Q.q
  <button class="go next" id="nx">${Q.i+1<Q.qs.length?'ඊළඟ ප්‍රශ්නය':'ප්‍රතිඵල බලන්න'}</button>`;
  $('#qscore').textContent='ලකුණු '+Q.pts;$('#qstreak').innerHTML='<i class="flame"></i>'+Q.streak;$('#qstreak').classList.toggle('hot',Q.streak>=3);
  $('#qprog').style.width=((Q.i+1)/Q.qs.length*100)+'%';$('#nx').focus({preventScroll:true});fb.scrollIntoView({block:'nearest',behavior:'smooth'})}
-function next(){if(!Q.done)return;Q.i++;if(Q.i<Q.qs.length)render();else results()}
+function next(){if(!Q.done)return;Q.i++;if(Q.i<Q.qs.length){render();if(innerWidth<=640)$('#quiz').scrollIntoView({block:'start'})}else results()}
 function fifty(){if(!Q.fifty||Q.done)return;Q.fifty=0;$('#fifty').disabled=true;const q=Q.qs[Q.i];
  shuf([0,1,2,3].filter(j=>j!==q.ans&&j<q.opts.length)).slice(0,2).forEach(j=>{const b=document.querySelector(`.opt[data-k="${j}"]`);b.classList.add('gone');b.disabled=true})}
 function star(f){return `<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="${f?'var(--gold)':'var(--line)'}"/></svg>`}
