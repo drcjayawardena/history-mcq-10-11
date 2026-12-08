@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ඉතිහාස ප්‍රශ්නෝත්තර</title>
+<meta name="claude:search" content="A Sinhala-language multiple-choice history quiz for grades 10 and 11, organised lesson by lesson. Learners pick a soft palm-leaf shaped lesson card in a calm teal and coral theme, answer timed or practice questions about historical people, use a 50:50 lifeline, build streaks and review missed questions. Also known as an MCQ quiz, revision game or flashcard drill.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Serif+Sinhala:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, calm, smooth and smart
+   IDEA palm-leaf (ola) shapes rendered in a clean modern study app
+   PICTURE each lesson is a soft leaf card with binding holes; the question itself is a big leaf
+   COLOUR misty aqua ground, teal gradient header, warm coral-amber accent; one light palette in every theme
+   TYPE Noto Serif Sinhala display + Noto Sans Sinhala text
+   LAYOUT red band header with stats; grid of leaves; quiz is one centred leaf, options 2x2, 1 column on phones */
+:root{color-scheme:light;
+--bg:light-dark(#eef5f5,#0b1a1f);--leaf:light-dark(#ffffff,#13262d);--leaf2:light-dark(#e3f0f0,#1b343c);
+--ink:light-dark(#11313a,#e4f2f3);--mute:light-dark(#56727a,#91b1b8);--red:light-dark(#127a86,#2fb3b3);--red2:light-dark(#0c5e69,#1f8f94);
+--gold:#f4a259;--ok:light-dark(#21897a,#4fd1bf);--bad:light-dark(#d9573a,#ff8a6b);--line:light-dark(#d3e5e6,#27454d);
+--shadow:0 8px 24px light-dark(rgba(17,80,90,.10),rgba(0,0,0,.35));--on:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Sinhala",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.disp{font-family:"Noto Serif Sinhala","Noto Sans Sinhala",serif;line-height:1.15;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header.band{background:linear-gradient(120deg,#0b5563 0%,#127a86 55%,#21998f 100%);color:#fff;position:relative;padding-bottom:58px}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+header h1{font-size:clamp(32px,5vw,50px)}
+header p{margin:8px 0 0;color:#d4eef0;max-width:60ch}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.st{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);border-radius:14px;padding:10px 16px;min-width:104px}
+.st b{display:block;font-size:26px;color:#ffd29a;line-height:1.1;font-variant-numeric:tabular-nums}
+.st span{font-size:13px;color:#d4eef0}
+.trim{position:absolute;left:0;right:0;bottom:0;height:34px;color:rgba(255,255,255,.35)}
+.trim svg{width:100%;height:100%;display:block}
+.ctrl{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-bottom:22px}
+.seg{display:inline-flex;background:var(--leaf2);border-radius:999px;padding:4px;gap:2px}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 16px;min-height:40px;font-weight:600;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--red);color:var(--on)}
+.lbl{font-size:14px;color:var(--mute);margin-right:8px}
+.chk{display:inline-flex;align-items:center;gap:8px;font-size:15px;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--red)}
+.tabs{display:flex;gap:10px;margin:0 0 18px;flex-wrap:wrap}
+.tab{border:2px solid var(--red);background:none;border-radius:12px;padding:10px 22px;font-weight:700;font-size:18px;min-height:48px}
+.tab[aria-pressed=true]{background:var(--red);color:var(--on)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.leaf{position:relative;background:linear-gradient(180deg,var(--leaf),var(--leaf2));border:1px solid var(--line);border-radius:28px/50px;padding:20px 22px 18px 58px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease}
+.leaf:hover{transform:translateY(-4px)}
+.leaf::before,.leaf::after{content:"";position:absolute;left:22px;width:14px;height:14px;border-radius:50%;background:var(--bg);box-shadow:inset 0 2px 2px rgba(0,0,0,.25)}
+.leaf::before{top:26px}.leaf::after{bottom:26px}
+.leaf .no{font-family:"Noto Serif Sinhala",serif;font-weight:800;font-size:15px;color:var(--red)}
+.leaf h3{font-size:21px}
+.meta{font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:9px;transition:width .5s}
+.go{align-self:flex-start;border:0;background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:0 4px 12px rgba(18,122,134,.25);transition:transform .15s,filter .15s;color:var(--on);border-radius:999px;padding:9px 22px;font-weight:700;min-height:44px}
+.go:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.go.alt{background:none;box-shadow:none;color:var(--ink);border:2px solid var(--red)}
+.go:disabled{opacity:.45;cursor:default;transform:none}
+.special{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:22px}
+.sp{background:var(--leaf);box-shadow:var(--shadow);border-radius:20px;padding:20px 22px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--line)}
+.sp h3{font-size:20px}.sp p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.foot{font-size:14px;color:var(--mute);margin-top:26px}
+/* quiz */
+#quiz,#res{display:none}
+.qtop{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.x{border:2px solid var(--line);background:var(--leaf);border-radius:12px;min-width:44px;min-height:44px;font-size:20px;font-weight:700}
+.qt{flex:1;font-weight:700}
+.qt small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.pill{background:var(--leaf2);border-radius:999px;padding:6px 14px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.flame{display:inline-block;width:12px;height:16px;background:var(--gold);transition:background .3s;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;margin-right:6px;vertical-align:-2px;box-shadow:0 0 0 3px rgba(227,167,42,.25)}
+.pill.hot{background:var(--gold);color:#3a1f05}.pill.hot .flame{background:var(--red)}
+.prog{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:22px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .35s}
+.qleaf{position:relative;background:linear-gradient(180deg,var(--leaf),var(--leaf2));border:1px solid var(--line);border-radius:40px/90px;padding:30px clamp(22px,5vw,64px) 30px clamp(54px,7vw,84px);margin-bottom:20px;box-shadow:var(--shadow)}
+.qleaf::before,.qleaf::after{content:"";position:absolute;left:clamp(20px,2.6vw,32px);top:50%;width:16px;height:16px;border-radius:50%;background:var(--bg);box-shadow:inset 0 2px 2px rgba(0,0,0,.25)}
+.qleaf::before{transform:translateY(-34px)}.qleaf::after{transform:translateY(18px)}
+.kind{font-size:14px;color:var(--mute);margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.prompt{font-size:clamp(20px,2.6vw,27px);font-weight:600;line-height:1.5}
+.prompt b{color:var(--red);font-family:"Noto Serif Sinhala",serif}
+.timer{height:6px;background:var(--line);border-radius:6px;margin-top:16px;overflow:hidden}
+.timer i{display:block;height:100%;background:var(--gold);width:100%}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{box-shadow:0 2px 8px rgba(17,80,90,.06);display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--leaf);border-radius:16px;padding:14px 16px;min-height:64px;font-size:17px;line-height:1.45;transition:transform .12s,border-color .12s}
+.opt:hover:not(:disabled){border-color:var(--red);transform:translateY(-2px)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--leaf2);font-weight:700;font-size:15px}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--leaf))}
+.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--leaf))}
+.opt.bad .k{background:var(--bad);color:#fff}
+.opt.gone{opacity:.25}
+.opt:disabled{cursor:default}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.ll{border:2px solid var(--gold);background:none;border-radius:999px;padding:8px 18px;font-weight:700;min-height:44px}
+.ll:disabled{opacity:.4;cursor:default}
+.hint{font-size:13px;color:var(--mute)}
+.fb{display:none;margin-top:16px;border-radius:18px;padding:16px 20px;border-left:6px solid var(--ok);background:var(--leaf)}
+.fb.bad{border-left-color:var(--bad)}
+.fb h3{font-size:22px;color:var(--ok)}.fb.bad h3{color:var(--bad)}
+.fb p{margin:6px 0 0}
+.fb .src{font-size:14px;color:var(--mute)}
+.fb .warn{font-size:14px;color:var(--bad)}
+.next{margin-top:14px}
+/* results */
+.rtop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.ring{width:170px;height:170px}
+.ring text{font-family:"Noto Serif Sinhala",serif;font-weight:800}
+.stars{display:flex;gap:6px;margin:10px 0}
+.stars svg{width:34px;height:34px}
+.rtop h2{font-size:clamp(30px,4vw,44px)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.rv{margin-top:28px;display:grid;gap:10px}
+.rv div{background:var(--leaf);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.rv .y{color:var(--bad)}.rv .c{color:var(--ok);font-weight:700}
+.rv small{color:var(--mute)}
+canvas#cf{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:9}
+@media(max-width:640px){.hd{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.rtop{grid-template-columns:1fr}.ring{width:140px;height:140px}.leaf{padding-left:50px}.qleaf{border-radius:28px/60px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap hd">
+  <div>
+   <h1>ඉතිහාස ප්‍රශ්නෝත්තර</h1>
+   <p>10 සහ 11 ශ්‍රේණි · පුද්ගලයන් හා ඔවුන්ගේ විශේෂත්වය. පාඩමක් තෝරා, ප්‍රශ්නවලට පිළිතුරු දී, ලකුණු හා අඛණ්ඩ ජයග්‍රහණ (streak) එකතු කරගන්න.</p>
+  </div>
+  <div class="stats" id="stats"></div>
+ </div>
+ <div class="trim" aria-hidden="true"><svg id="trim" preserveAspectRatio="none"></svg></div>
+</header>
+
+<main class="band">
+ <div class="wrap">
+  <section id="home">
+   <div class="ctrl">
+    <div><span class="lbl">ප්‍රශ්න ගණන</span><span class="seg" id="cnt"><button data-v="10">10</button><button data-v="20">20</button><button data-v="0">සියල්ල</button></span></div>
+    <div><span class="lbl">ක්‍රමය</span><span class="seg" id="mode"><button data-v="p">පුහුණුව</button><button data-v="t">කාලය සහිත (තත්. 25)</button></span></div>
+    <label class="chk"><input type="checkbox" id="rev"> නම → විස්තරය ප්‍රශ්නද ඇතුළත් කරන්න</label>
+   </div>
+   <div class="tabs" id="tabs"><button class="tab" data-g="10">10 ශ්‍රේණිය</button><button class="tab" data-g="11">11 ශ්‍රේණිය</button></div>
+   <div class="grid" id="grid"></div>
+   <div class="special" id="special"></div>
+   <p class="foot">සියලු ප්‍රශ්න සකස් කර ඇත්තේ ලබා දුන් PDF ගොනුවෙන් පමණි (ප්‍රශ්න 238). 10 ශ්‍රේණිය සඳහා PDF හි ඇත්තේ පරිච්ඡේද 1, 3, 4, 6, 7, 8 පමණි. “තහවුරු කරගන්න” ලෙස සලකුණු පිළිතුරු පෙළපොතෙන් නැවත පරීක්ෂා කරන්න. යතුරු පුවරුව: 1–4 පිළිතුරු, Enter ඊළඟට.</p>
+  </section>
+
+  <section id="quiz" aria-live="polite">
+   <div class="qtop">
+    <button class="x" id="quit" aria-label="මුල් පිටුවට">×</button>
+    <div class="qt" id="qtitle"></div>
+    <span class="pill" id="qscore"></span>
+    <span class="pill" id="qstreak"><i class="flame"></i>0</span>
+    <span class="pill" id="qcount"></span>
+   </div>
+   <div class="prog"><i id="qprog"></i></div>
+   <div class="qleaf">
+    <div class="kind"><span id="qkind"></span><span id="qpage"></span></div>
+    <div class="prompt" id="qprompt"></div>
+    <div class="timer" id="tbar"><i id="tfill"></i></div>
+   </div>
+   <div class="opts" id="opts"></div>
+   <div class="tools">
+    <button class="ll" id="fifty">50 : 50 උදව්ව</button>
+    <span class="hint">පිළිතුරු සඳහා 1–4 යතුරු භාවිතා කළ හැක</span>
+   </div>
+   <div class="fb" id="fb"></div>
+  </section>
+
+  <section id="res"></section>
+ </div>
+</main>
+<canvas id="cf"></canvas>
+
+<script>
+{
+const D=[
+{g:10,n:1,t:'ඉතිහාස මූලාශ්‍ර',q:[
+[1,'මහාවංශය රචනා කළ හිමි','මහානාම හිමි','2, 8'],
+[2,'ක්‍රි.ව. 399–414 කාලයේ ලංකාවට පැමිණ අභයගිරි විහාරයේ වසර 2ක් වැඩ සිටි චීන භික්ෂුව','ෆාහියන් හිමි (Fa-Hsien)','8'],
+[3,'ලංකාවට නොපැමිණ ඉන්දියාවේදී ලංකාව ගැන තොරතුරු වාර්තා කළ චීන භික්ෂුව (ක්‍රි.ව. 602–664)','හියුං සියැං (Hsuan-Tsang)','8'],
+[4,'1640 දී ලංකාවට පැමිණි, ලංකාව ගැන ග්‍රන්ථයක් ලියූ පෘතුගීසි සොල්දාදුව','ජොආඕ රිබෙයිරෝ (Joao Ribeiro)','8'],
+[5,'ලංකාව ගැන වාර්තා ලියූ ලන්දේසි ජාතික පූජකයා (1632–1672)','පිලිප්පුස් බැල්දියස් (Philippus Baldaeus)','8'],
+[6,'1659 දී දෙවන රාජසිංහ රජු විසින් සිරභාරයට ගත් ඉංග්‍රීසි නැව් කපිතාන්; An Historical Relation of the Island of Ceylon (1681) රචකයා','රොබට් නොක්ස් (Robert Knox)','8'],
+[7,'Temporal and Spiritual Conquest of Ceylon (1688) ලියූ පෘතුගීසි ජේසුයිට් පූජකයා','ෆර්නාඕ ද ක්වෙරෝස් (Fernão de Queyroz)','9']]},
+{g:10,n:3,t:'දේශපාලන බලය හා ශ්‍රේෂ්ඨ රජවරු',q:[
+[8,'මහාවංශයට අනුව ලංකාවට පැමිණි පළමු රජු/කුමරු','විජය කුමරු','31'],
+[9,'මහාවංශයට අනුව ලංකාවේ පළමු රජු ලෙස සැලකෙන, අනුරාධපුර නගර සැලසුම් කළ රජු','පණ්ඩුකාභය රජු','36, 93'],
+[10,'මිහිඳු හිමියන්ගෙන් බුදුදහම ලැබූ රජු; අශෝක රජුගේ මිත්‍ර රජු','දේවානම්පියතිස්ස රජු','37'],
+[11,'දේවානම්පියතිස්ස රජුගේ සමකාලීන ඉන්දීය අධිරාජයා','අශෝක රජු','37'],
+[12,'එළාරව පරාජය කර රට එක්සේසත් කළ, කාවන්තිස්ස රජුගේ පුත්‍ර රජු','දුටුගැමුණු රජු','40–41'],
+[13,'අනුරාධපුරයේ බලය අල්ලාගෙන සිටි දකුණු ඉන්දීය චෝල පාලකයා','එළාර','40'],
+[14,'දුටුගැමුණු රජුගේ පියා, රුහුණේ පාලකයා','කාවන්තිස්ස රජු','40'],
+[15,'ලම්බකණ්ණ වංශයේ ආරම්භක පාලකයා; විශාල වැව් ඉදි කළ රජු','වසභ රජු','41'],
+[16,'චෝලයන් පලවා හැර පොළොන්නරුව අගනුවර කළ රජු (1055–1110)','පළමුවන විජයබාහු රජු','41–42']]},
+{g:10,n:4,t:'පැරණි සමාජය',q:[
+[17,'විශාල ජලාශ හා වැව් ඉදි කිරීම සඳහා ප්‍රසිද්ධ රජු (ක්‍රි.ව. 1153–1186); “අහසින් වැටෙන එක දිය බිඳක්වත් ප්‍රයෝජනයට නොගෙන මුහුදට යාමට ඉඩ නොදිය යුතුය” යැයි ප්‍රකාශ කළ රජු','පළමුවන පරාක්‍රමබාහු රජු','49'],
+[18,'සෙල්ලිපි හා බදු/ඉඩම් පිළිබඳ තොරතුරු සඳහන් පොළොන්නරු රජු (1187–1196)','නිශ්ශංකමල්ල රජු','49, 74',1],
+[19,'මැදිරිගිරි සෙල්ලිපියේ සඳහන් මහලේඛම්වරයා','කාශ්‍යප (මහලේ කස්බා)','45'],
+[20,'මැදිරිගිරි ඇත්වෙහෙරට ඉඩම් පූජා කළ රජු','දෙවන සේන රජු','45'],
+[21,'නාගදීපය පාලනය කළ ඍෂිගිරි පිළිබඳ වල්ලිපුරම් රන්පත් ලිපිය නිකුත් වූ රජු','වසභ රජු','45–46',1],
+[22,'ගැබිණි මව්වරුන් සඳහා ‘පසවන්තිනාම සාලා’ (මාතෘ නිවාස) ඉදි කළ රජු (ක්‍රි.ව. 365–406)','උපතිස්ස රජු','46'],
+[23,'රෝහල් ඉදි කර වෛද්‍යවරු පත් කළ වෛද්‍ය රජු (ක්‍රි.ව. 340–368)','බුද්ධදාස රජු','46'],
+[24,'‘උපසග්ගරෝගනාස’ යන විශේෂ රෝහල ඉදි කළ රජු (ක්‍රි.ව. 898–914)','හතරවන කාශ්‍යප රජු','46'],
+[25,'රෝහල්වලට අවශ්‍ය දේ ලබා දුන් රජු (ක්‍රි.ව. 982–1029)','පස්වන මිහිඳු රජු','46'],
+[26,'දකුණු ඉන්දියාවේ චේර රාජ්‍යයේ පත්තිනි දේවාල උත්සවයට සහභාගී වූ රජු (ක්‍රි.ව. 114–136)','ගජබාහු රජු','46'],
+[27,'රෝමයට තානාපති නිලධාරීන් යවන ලද බව මහාවංශයේ සඳහන් රජු (ක්‍රි.පූ. 22 – ක්‍රි.ව. 7)','භාතිකාභය රජු','46'],
+[28,'චීනය සමඟ සබඳතා වර්ධනය වූ රජු','අග්බෝධි රජු','46'],
+[29,'පළමුවන විජයබාහු රජු විවාහ කරගත් කාලිංග කුමරිය','තිලෝක සුන්දරී','47'],
+[30,'බුදුදහම මෙරටට ගෙන ආ මහරහතන් වහන්සේ','මිහිඳු මහරහතන් වහන්සේ','54'],
+[31,'ශ්‍රී මහා බෝධි ශාඛාව ගෙන ආ භික්ෂුණිය','සංඝමිත්තා තෙරණිය','53–54',1],
+[32,'ධර්මය (ත්‍රිපිටකය) පොත්පතට ලියවූ රජු','වළගම්බා රජු','55'],
+[33,'ශ්‍රී ලංකාව ගැන සඳහන් කළ 6 වන සියවසේ ග්‍රීක වෙළෙන්දා','කොස්මොස් ඉන්ඩිකොප්ලෙස්ටස්','57'],
+[34,'ක්‍රි.ව. 953 දී ‘අජායිබ්-අල්-හින්ද්’ කෘතිය රචනා කළ අරාබි ජාතිකයා','ඉබ්න් ශහරියාර්','57'],
+[35,'9 වන සියවසේ අරාබි ඉතිහාසඥයා','අල්-බලසූරි','58'],
+[36,'සීගිරි කුරුටු ගී රචකයන් අතර නම සඳහන් වන රචකයෙක්','වජ්‍ර අග්ගබෝධි','59',1]]},
+{g:10,n:6,t:'නීතිය, කාන්තා, වෙළඳාම',q:[
+[37,'‘මාඝාත නීතිය’ (සතුන් මැරීම තහනම් කළ නීතිය) පැනවූ රජු (ක්‍රි.ව. 19–29)','අමණ්ඩගාමිණී අභය රජු','83'],
+[38,'මිහින්තලා පුවරු ලිපියේ සහ වෙවැල්කැටිය ලිපියේ නීති/දඬුවම් සඳහන් කළ රජු (ක්‍රි.ව. 956–972)','සිව්වන මිහිඳු රජු','83'],
+[39,'ජලාශවල ජීවත් වන පක්ෂීන් නොමැරිය යුතු යැයි නීතියක් පැනවූ රජු (1187–1196)','නිශ්ශංකමල්ල රජු','83'],
+[40,'හෝපිටිගම ලිපියෙන් වෙළඳ නීති සඳහන් රජු (ක්‍රි.ව. 946–954)','උදය රජු','82'],
+[41,'නිල්ගිරි සෑයේ ලාහුගල ලිපියෙන් සඳහන් මහ රැජින','චූලසීවලී දේවිය','85'],
+[42,'පැරණි කාලයේ මෙරට පාලනය කළ රැජින','ලීලාවතී රැජින','85'],
+[43,'දුටුගැමුණු රජුගේ පුත්‍රයාගේ (සාලිය කුමරුගේ) බිරිඳ','අශෝකමාලා','85']]},
+{g:10,n:7,t:'නගර බිඳ වැටීම හා නව රාජධානි',q:[
+[45,'අනුරාධපුර රාජධානියේ අවසන් පාලකයා','පස්වන මිහිඳු රජු','95'],
+[46,'නිශ්ශංකමල්ලගෙන් පසු බලයට පත් වූ, ඔහුගේ බෑනා චෝඩගංගයේ සහෝදරයා','සාහසමල්ල','96'],
+[47,'නිශ්ශංකමල්ලගෙන් පසු බලයට පත් වූ බිසව','කල්‍යාණවතී','96'],
+[48,'පළමුවන පරාක්‍රමබාහුගේ බිසව; තුන් වරක් බලයට පත් වූ රැජින','ලීලාවතී රැජින','96'],
+[49,'ක්‍රි.ව. 1215 දී පොළොන්නරුව ආක්‍රමණය කළ කාලිංග ජාතික ආක්‍රමණිකයා','කාලිංග මාඝ','96'],
+[50,'1232 දී දඹදෙණිය රාජධානිය පිහිටුවූ රජු','තෙවන විජයබාහු රජු','97'],
+[51,'දඹදෙණියෙන් දළදා/පාත්‍ර ධාතූන් රැක ගත් රජු','තෙවන විජයබාහු රජු','97'],
+[52,'‘කලිකාල සාහිත්‍ය සර්වඥ පණ්ඩිත’ යන උපාධි නාමය ලැබූ රජු (ක්‍රි.ව. 1236–1270)','දෙවන පරාක්‍රමබාහු රජු','98'],
+[53,'1247 දී සහ 1261 දී ලංකාව ආක්‍රමණය කළ ජාවක නායකයා','චන්ද්‍රභානු','98'],
+[54,'දෙවන පරාක්‍රමබාහු රජුගේ ඇමතිවරයා','දේවපතිරාජ','98'],
+[55,'1270 දී යාපහුවේ රජ වූ බෝසත් විජයබාහු','සිව්වන විජයබාහු රජු','99'],
+[56,'1272–1284 යාපහුව රාජධානිය කළ රජු; ඊජිප්තුවට තානාපති පිරිසක් යැවූ රජු','පළමුවන භුවනෙකබාහු රජු','99'],
+[57,'යාපහුවට පහර දී දළදා වහන්සේ ගෙන ගිය ආර්ය චක්‍රවර්තී; ඉන්දියාවේ පාණ්ඩ්‍ය රජු','කුලශේඛර (පාණ්ඩ්‍ය රජු)','99'],
+[58,'දළදා වහන්සේ ඉන්දියාවෙන් නැවත ගෙන ආ රජු (ක්‍රි.ව. 1287)','තෙවන පරාක්‍රමබාහු රජු','99'],
+[59,'කුරුණෑගල රාජධානියේ පළමු පාලකයා (ක්‍රි.ව. 1293)','දෙවන භුවනෙකබාහු රජු','99'],
+[60,'1341 දී ගම්පොළ රාජධානිය පිහිටුවූ රජු','සිව්වන භුවනෙකබාහු රජු','100'],
+[61,'ගම්පොළ රජ කළ තවත් රජුන්','පස්වන පරාක්‍රමබාහු (දැදිගම), තෙවන වික්‍රමබාහු','100'],
+[62,'1344 දී යාපනයට පැමිණ ගම්පොළ රාජ්‍යය ගැන වාර්තා කළ අරාබි සංචාරකයා','ඉබන් බතූතා','100'],
+[63,'කෝට්ටේ බලකොටුව ඉදි කළ ගම්පොළ රජුගේ ඇමති','නිශ්ශංක අලකේශ්වර','100, 102'],
+[64,'1405, 1409, 1411 දී ලංකාවට පැමිණි චීන සෙනෙවියා; යුංලෝ අධිරාජයා එවූවා','චෙන් හෝ (Cheng Ho)','100, 102'],
+[65,'චෙන් හෝ විසින් 1411 දී සිරකර චීනයට ගෙන ගිය ගම්පොළ/රයිගම පාලකයා','වීර අලකේශ්වර','100, 102'],
+[66,'1412 දී කෝට්ටේ රජ වී ශ්‍රේෂ්ඨ සාහිත්‍ය යුගය ඇති කළ රජු (1412–1467)','හයවන පරාක්‍රමබාහු රජු','102, 105'],
+[67,'හයවන පරාක්‍රමබාහුගේ පියා / මව','ජයමහලේන / සුනේත්‍රා දේවිය','102'],
+[68,'යාපනය ජය ගත් හයවන පරාක්‍රමබාහුගේ සෙන්පති/බෑනා','සපුමල් කුමරු','102'],
+[69,'උඩරට සාමන්ත පාලකයා වූ, කයිල්ල වැව පවත්වාගත් නායකයා','ජෝතිය සිටුවරයා','102'],
+[70,'හයවන පරාක්‍රමබාහුට රැකවරණය සැලසූ හිමිනම','විදාගම මහා ස්ථවිර (විදාගම හිමි)','102'],
+[71,'හයවන පරාක්‍රමබාහුගෙන් පසු රජ වූ, ඔහුගේ දියණියගේ පුත් රජු','දෙවන ජයබාහු','102'],
+[72,'1469 දී කෝට්ටේ රජ වූ රජු','හයවන භුවනෙකබාහු','102'],
+[73,'1490 දී කෝට්ටේ රජ වූ; 1505 දී පෘතුගීසීන් පැමිණි කාලයේ රජු','අටවන වීර පරාක්‍රමබාහු (අම්බුලුගල කුමරු)','102'],
+[74,'කෝට්ටේ යුගයේ ශ්‍රී ලාංකික ශ්‍රේෂ්ඨ සාහිත්‍ය හිමිවරුන්','තොටගමුවේ ශ්‍රී රාහුල හිමි, කැරගල වනරතන හිමි, ඉරුගල් කුලතිලක පිරිවෙන් හිමි','105'],
+[75,'යාපනය රාජධානිය ආරම්භ කළ පාලකයා','විජයකුලංකෙ ආර්ය චක්‍රවර්තී','103']]},
+{g:10,n:8,t:'මහනුවර රාජධානිය',q:[
+[76,'උඩරට (මහනුවර) රාජධානියේ ආරම්භකයා','සේනා සම්මත වික්‍රමබාහු රජු','106'],
+[77,'සේනා සම්මත වික්‍රමබාහුගේ අනුප්‍රාප්තිකයා (1511–1551)','ජයවීර බණ්ඩාර රජු','106'],
+[78,'ජයවීරගේ පුත්‍රයා; පෘතුගීසි හිතවාදී රජු','කරලියද්දේ බණ්ඩාර','106'],
+[79,'කරලියද්දේගේ දියණිය; දෝන කතිරිනා නමින් බෞතිස්ම ලද','කුසුමාසන දේවිය','106'],
+[80,'කරලියද්දේගේ බෑනා; දොන් පිලිප් නමින් බෞතිස්ම ලද','යමසිංහ බණ්ඩාර','106'],
+[81,'පේරාදෙණියේ පාලකයා; පළමුවන රාජසිංහට උඩරට ආක්‍රමණයට උදව් වූ','වීරසුන්දර බණ්ඩාර','106'],
+[82,'වීරසුන්දරගේ පුත්‍රයා; දොන් ජුවන් නමින් බෞතිස්ම ලද; පසුව පළමුවන විමලධර්මසූරිය වූ','කොණප්පු බණ්ඩාර','106–107'],
+[83,'1580 දී උඩරට පාලනය කළ සීතාවක රජු','පළමුවන රාජසිංහ රජු','106'],
+[84,'ජයවීර බණ්ඩාරගේ මිත්‍ර සීතාවක රජු','මායාදුන්නේ රජු','106'],
+[85,'පෘතුගීසීන්ට පහර දී 1592 දී උඩරට රජ වූ (1592–1604)','පළමුවන විමලධර්මසූරිය රජු','107'],
+[86,'1604 දී රජ වූ, විමලධර්මසූරියගේ සහෝදරයා (1604–1635)','සෙනරත් රජු','108'],
+[87,'1635–1687 රජ කළ; ලන්දේසීන්ගේ සහාය ලබා පෘතුගීසීන් පරාජය කළ රජු','දෙවන රාජසිංහ රජු','109'],
+[88,'මහනුවර 1687–1707 රජ කළ රජු','දෙවන විමලධර්මසූරිය රජු','110'],
+[89,'මහනුවර 1707–1739 රජ කළ රජු','ශ්‍රී වීර පරාක්‍රම නරේන්ද්‍රසිංහ රජු','110'],
+[90,'නායක්කර් වංශයේ පළමු රජු (1739–1747)','ශ්‍රී විජය රාජසිංහ රජු','110'],
+[91,'1747–1781 රජ කළ; සියම් උපාලි හිමි ගෙන්වා උපසම්පදාව පිහිටුවූ රජු','කීර්ති ශ්‍රී රාජසිංහ රජු','111'],
+[92,'1753 දී සියමෙන් පැමිණි භික්ෂු නායකයා','උපාලි හිමි','111',1],
+[93,'සංඝරාජ ලෙස සේවය කළ හිමි','වැලිවිට සරණංකර හිමි','111',1],
+[94,'මහනුවර 1781–1798 රජ කළ රජු','රාජාධි රාජසිංහ රජු','111'],
+[95,'1798–1815 රජ කළ; 1815 දී ඉංග්‍රීසීන් විසින් වෙල්ලෝරයට යැවූ අවසන් රජු','ශ්‍රී වික්‍රම රාජසිංහ රජු','111']]},
+{g:11,n:1,t:'කාර්මික විප්ලවය',q:[
+[96,'1733 දී ෆ්ලයිං ෂටල් (පියාඹන නවාව) නිපදවූයේ','ජෝන් කේ','3'],
+[97,'1764 දී කපු කැටීමේ ජෙනී යන්ත්‍රය නිපදවූයේ','ජේම්ස් හාග්‍රීව්ස්','3'],
+[98,'1769 දී ජල රාමුව (ජල බලයෙන් ක්‍රියා කරන නූල් කටින යන්ත්‍රය) නිපදවූයේ','රිචඩ් ආක්රයිට්','3'],
+[99,'1779 දී මියුල් යන්ත්‍රය නිපදවූයේ','සැමුවෙල් ක්‍රොම්ප්ටන්','4'],
+[100,'1785 දී වාෂ්ප බලයෙන් ක්‍රියා කරන රෙදි විවීමේ යන්ත්‍රය හඳුන්වා දුන්නේ','එඩ්මන්ඩ් කාට්රයිට්','4'],
+[101,'ගල් අඟුරු (කෝක්) යොදා යකඩ උණු කිරීමේ ක්‍රමය සොයාගත්තේ','ඒබ්‍රහම් ඩාබි','5'],
+[102,'1784 දී යකඩ පදම් කිරීමේ (රෝලර්) ක්‍රමය සොයාගත්තේ','හෙන්රි කෝට්','5'],
+[103,'1856 දී වානේ නිපදවීමේ නව ක්‍රමය සොයාගත්තේ','හෙන්රි බෙසමර්','5'],
+[104,'යකඩ උණු කිරීමට විදුලි උදුන සොයාගත්තේ','විලියම් සීමන්ස්','5'],
+[105,'ගල් අඟුරු ආකරවලින් ජලය ඉවත් කිරීමට වාෂ්ප එන්ජිම නිපදවූයේ','තෝමස් නිව්කොමන්','6'],
+[106,'නිව්කොමන්ගේ වාෂ්ප එන්ජිම වැඩි දියුණු කළේ','ජේම්ස් වොට්','6'],
+[107,'ආරක්ෂක ලාම්පුව නිපදවූයේ','හම්ෆ්‍රි ඩේවි','6'],
+[108,'1811 දී තමාගේ නමින් හැඳින්වෙන මාර්ග තැනීමේ ක්‍රමය හඳුන්වා දුන්නේ','ජෝන් මැකඩම්','7'],
+[109,'1814 දී වාෂ්ප බලයෙන් ධාවනය වන දුම්රිය එන්ජිම නිපදවූයේ','ජෝර්ජ් ස්ටීවන්සන්','8'],
+[110,'1807 දී දුම් බෝට්ටුව නිපදවූ ඇමරිකානු ජාතිකයා','රොබට් ෆුල්ටන්','9'],
+[111,'1811 දී දුම් නැව නිපදවූයේ','හෙන්රි බෙල්','9'],
+[112,'1885 දී මෝටර් රථය නිපදවූ ජර්මානු ජාතිකයා','ඩෙම්ලර්','9'],
+[113,'1903 දී ගුවන් යානය නිපදවූයේ','රයිට් සහෝදරයෝ','9'],
+[114,'1844 දී විදුලි පණිවිඩ (ටෙලිග්‍රාෆ්) ක්‍රමය සොයාගත්තේ','සැමුවෙල් මෝස්','9'],
+[115,'1876 දී දුරකථනය නිපදවූයේ','ඇලෙක්සැන්ඩර් ග්‍රැහැම් බෙල්','10'],
+[116,'1895 දී ගුවන් විදුලි (රේඩියෝ) තරංග ක්‍රමය සොයාගත්තේ','ගුග්ලියෙල්මෝ මාකෝනි','10'],
+[117,'රූපවාහිනිය නිපදවූයේ','ජෝන් ලෝගී බෙයාඩ්','10'],
+[118,'බීජ වපුරන යන්ත්‍රය (පේළියට වැපිරීම) නිපදවූයේ','ජෙත්රෝ ටුල්','11'],
+[119,'තෝරාගත් ප්‍රජනනයෙන් සත්ව වර්ග වැඩිදියුණු කළේ','රොබට් බේක්වෙල්','11'],
+[120,'ධනවාදය විග්‍රහ කර රාජ්‍ය නිර්බාධවාදය ඉදිරිපත් කළේ','ඇඩම් ස්මිත්','14'],
+[121,'ලංකාවේ කෝපි වගාව ආරම්භය පිළිබඳව සඳහන් වන ආණ්ඩුකාරයා (1804)','ෆෙඩ්රික් නෝර්ත්','17',1],
+[122,'කොළඹ–මහනුවර මාර්ගය තැනූ ආණ්ඩුකාරයා','එඩ්වඩ් බාන්ස්','18'],
+[123,'1858 දී දුම්රිය මාර්ග ඉදිකිරීම ආරම්භ කළ ආණ්ඩුකාරයා','හෙන්රි වෝඩ්','18']]},
+{g:11,n:2,t:'ලංකාවේ බ්‍රිතාන්‍ය බලය',q:[
+[124,'1600 දී නැගෙනහිර ඉන්දියා සමාගමට රාජකීය අවසර පත්‍රය දුන් රැජින','පළමුවන එලිසබෙත් රැජින','19'],
+[125,'ඉන්දියාවේ මුගල් අධිරාජයා','ජහන්ගීර්','19'],
+[126,'1762 දී උඩරට පැමිණි ඉංග්‍රීසි දූතයා','ජෝන් පයිබස්','22'],
+[127,'1782 දී උඩරට පැමිණි ඉංග්‍රීසි දූතයා','හියු බොයිඩ්','22'],
+[128,'1795 දී උඩරට පැමිණි ඉංග්‍රීසි දූතයා','රොබට් ඇන්ඩෲස්','22'],
+[129,'පයිබස් පැමිණි කාලයේ උඩරට රජු','කීර්ති ශ්‍රී රාජසිංහ රජු','22'],
+[130,'1795 දී රොබට් ඇන්ඩෲස් හමු වූ උඩරට රජු','රාජාධි රාජසිංහ රජු','22'],
+[131,'කිව් ලිපිය නිකුත් කළ ඕලන්ද පාලක (ස්ටැඩ්හෝල්ඩර්)','පස්වන විලියම්','24'],
+[132,'1795 දී සිටි ලන්දේසි ආණ්ඩුකාරයා','ෆැන් ඇන්ගල්බෙක්','24'],
+[133,'මුහුදුබඩ පළාත්වල ආදායම් පරීක්ෂණ කොමිසමට නම දුන් ‘බ්‍රිගේඩියර් ජෙනරාල්’','ඩී මියුරන්','26'],
+[134,'1798 දී ලංකාවේ පළමු බ්‍රිතාන්‍ය ආණ්ඩුකාරයා; ද්විත්ව පාලනය (1798–1802)','ෆෙඩ්රික් නෝර්ත්','26'],
+[135,'1800 දී උඩරටට දූත පිරිස යැවූ සෙන්පති','මැක්ඩොවල්','27'],
+[136,'ශ්‍රී වික්‍රම රාජසිංහ රජුගේ කලින් නම','කන්නසාමි','27'],
+[137,'උඩරට සිංහාසනය ඉල්ලූ, ඉංග්‍රීසීන් වෙත පලා ගිය ආරවුල්කරු','මුත්තුසාමි','27, 28'],
+[138,'උඩරට මහා අධිකාරම්','පිළිමතලව්ව','27'],
+[139,'1805 දී ආණ්ඩුකාරයා වූයේ','තෝමස් මේට්ලන්ඩ්','29'],
+[140,'ඔත්තු සේවා/සිවිල් සේවකයා; උඩරට ගැන තොරතුරු රැස් කළේ','ජෝන් ඩොයිලි','29'],
+[141,'1815 දී ගිවිසුම අත්සන් කළ ආණ්ඩුකාරයා','රොබට් බ්‍රවුන්රිග්','30, 32'],
+[142,'පිළිමතලව්වට විරුද්ධ වූ උඩරට අධිකාරම්','ඇහැලේපොළ','30'],
+[143,'1815 ගිවිසුම අවස්ථාවේ ඉංග්‍රීසි කොඩිය බිම හෙළූ බවට ජනප්‍රවාදයක ඇති හිමි','වාරියපොළ ශ්‍රී සුමංගල හිමි','32'],
+[144,'1818 නිදහස් සටනේදී ඝාතනය වූ බව දැක්වෙන බදුල්ලේ ඒජන්ත්වරයා','ඩග්ලස් විල්සන්','36'],
+[145,'1818 දී රජ ලෙස ඉදිරිපත් වූ, වෙල්ලස්සේ කැරලිකරු','දොරේසාමි','36'],
+[146,'මොහොන්දිරම් ලෙස පත් කළ මුස්ලිම් ජාතිකයා','හජ්ජි මරික්කාර්','36'],
+[147,'සටන මැඩීමට යැවී පසුව 1818 සටනට එක් වී නායකත්වය දුන් උඩරට නායකයා','කැප්පෙටිපොළ දිසාව','36, 37'],
+[148,'කැප්පෙටිපොළ සමඟ 1818 නොවැම්බර් 26 දින මරණ දඬුවම ලැබූයේ','මඩුගල්ලේ','37'],
+[149,'1818 සටනට සහාය නොදුන් උඩරට නායකයන්','මොල්ලිගොඩ, එක්නැලිගොඩ','36'],
+[150,'1818 නිදහස් සටනින් පසු බ්‍රිතාන්‍ය බලය ස්ථාවර කළ ආණ්ඩුකාරයා','රොබට් බ්‍රවුන්රිග්','38'],
+[151,'1848 සටනේ නායකයා; දඹුල්ලේදී රජු ලෙස අභිෂේක ලැබූයේ','ගොංගාලේගොඩ බණ්ඩා','41'],
+[152,'1848 සටනේ මරණ දඬුවමට පත් වූ නායකයා','පුරන් අප්පු','41'],
+[153,'1848 දී බදු පැනවූ ආණ්ඩුකාරයා','ටොරින්ටන් සාමිවරයා','40, 42'],
+[154,'1833 ප්‍රතිසංස්කරණ කොමිසමේ (ආර්ථික) සාමාජිකයා','කෝල්බෲක්','39, 53'],
+[155,'1833 අධිකරණ ප්‍රතිසංස්කරණ කොමිසමේ සාමාජිකයා','චාල්ස් හේ කැමරන්','39, 53']]},
+{g:11,n:3,t:'ජාතික පුනරුදය',q:[
+[156,'රත්මලානේ පරම ධම්මචේතිය පිරිවෙන පිහිටුවූ හිමි','වලානේ සිද්ධාර්ථ හිමි','45'],
+[157,'1873 දී මාලිගාකන්දේ විද්‍යෝදය පිරිවෙන පිහිටුවූ හිමි','හික්කඩුවේ ශ්‍රී සුමංගල හිමි','45'],
+[158,'1875 දී පැලියගොඩ විද්‍යාලංකාර පිරිවෙන පිහිටුවූ හිමි','රත්මලානේ ධම්මාලෝක හිමි','45'],
+[159,'බෞද්ධයන්ගේ මුද්‍රණාලය පිහිටුවීමට කටයුතු කළ; 1862 ලංකෝපකාර මුද්‍රණාලය (ගාල්ල)','බුලත්ගම ධම්මාලංකාර සිරි සුමනතිස්ස හිමි','45'],
+[160,'පානදුරා වාදයේ (1873) බෞද්ධ පක්ෂයේ ප්‍රධාන වාදකයා','මිගෙට්ටුවත්තේ ගුණානන්ද හිමි','46'],
+[161,'පානදුරා වාදයට සහාය වූ හිමිවරු','පොතුවිල ඉන්ද්‍රජෝති හිමි, වක්සෑවේ සුභූති හිමි','46'],
+[162,'1880 දී ලංකාවට පැමිණ බෞද්ධ පාසල් පිහිටුවීමට ඉදිරිපත් වූ, තියෝසොෆිකල් සමාජයේ නායකයා','හෙන්රි ස්ටීල් ඕල්කොට්','46, 47'],
+[163,'ඕල්කොට් සමඟ බෞද්ධ පාසල් පිහිටුවීමට ක්‍රියා කළවුන්','අනගාරික ධර්මපාල, බුලත්ගම හිමි, සුමංගල හිමි, ධම්මාලෝක හිමි, ගුණානන්ද හිමි ආදීන්','47'],
+[164,'මහාබෝධි ප්‍රකාශන සහ ‘සිංහල බෞද්ධයා’ සමඟ සම්බන්ධ ජාතික නායකයා','අනගාරික ධර්මපාල','49'],
+[165,'සිංහල ජාතිය පුවත්පත සහ නාට්‍ය මඟින් ජාතික හැඟීම් වඩවාලූවන්','පියදාස සිරිසේන, ජෝන් ද සිල්වා','49, 50'],
+[166,'අනුරාධපුර ආදී පූජනීය ස්ථාන ආරක්ෂා කිරීමට කටයුතු කළවුන්','වලිසිංහ හරිශ්චන්ද්‍ර, අනගාරික ධර්මපාල','49'],
+[167,'යුරෝපීය පුරාවිද්‍යා/ඉතිහාස පර්යේෂකයන්','ජෝර්ජ් ටර්නර්, රීස් ඩේවිඩ්ස්, එච්.සී.පී. බෙල්, හෙන්රි පාකර්','49'],
+[168,'හින්දු පුනරුදයේ නායකයා; උදයභානු පත්‍රය; ‘පෙරිය පුරාණම්’ පරිවර්තනය','ආරුමුග නාවලර්','50'],
+[169,'1915 දී බෞද්ධයන් වෙනුවෙන් කතා කළ හින්දු නායකයා','පොන්නම්බලම් රාමනාදන්','51'],
+[170,'1919 ලංකා ජාතික සංගමය පිහිටුවීමට මූලිකත්වය ගත්තේ','පොන්නම්බලම් අරුණාචලම්','51, 60'],
+[171,'ඉස්ලාමීය පුනරුදයේ නායකයා; කොළඹ සහිරා විද්‍යාලය (1892); මුස්ලිම් නෙයිසන් (1882)','එම්.සී. සිද්දිලෙබ්බේ','52'],
+[172,'1883 දී ලංකාවට පැමිණි ඊජිප්තු ජාතිකයා','ඔරාබි පාෂා','51'],
+[173,'සහිරා විද්‍යාලයේ විදුහල්පති; මුස්ලිම් අධ්‍යාපනයට සේවය කළේ','ටී.බී. ජයා','52']]},
+{g:11,n:4,t:'දේශපාලන වෙනස්වීම්',q:[
+[174,'ව්‍යවස්ථාදායක සභාව නිර්දේශ කළ 1833 ප්‍රතිසංස්කරණ කොමිසම','කෝල්බෲක්, චාල්ස් හේ කැමරන්','53'],
+[175,'ලංකා සංගමය (1865) ආරම්භ කළ යුරෝපීය නායකයා','ජෝර්ජ් වෝල්','57',1],
+[176,'1908 දී පෙත්සමක් ඉදිරිපත් කළ ලාංකික නායකයා','ජේම්ස් පීරිස්','57'],
+[177,'1910 ආණ්ඩුක්‍රමය (කෲ–මැකලම්) හඳුන්වා දුන් කාලයේ ආණ්ඩුකාරයා','හෙන්රි මැකලම්','57'],
+[178,'1910 ආණ්ඩුක්‍රමයට නම ලැබුණු බ්‍රිතාන්‍ය රාජ්‍ය ලේකම්','කෲ සාමිවරයා','57'],
+[179,'1912 දී උගත් ලාංකිකයන් වෙනුවෙන් ව්‍යවස්ථාදායක සභාවට තේරී පත් වූයේ','පොන්නම්බලම් රාමනාදන්','58'],
+[180,'අමද්‍යප ව්‍යාපාරයෙන් පසුව ජාතික නායකයන් වූවන්','එෆ්.ආර්. සේනානායක, ඩී.එස්. සේනානායක, ඩී.බී. ජයතිලක','59'],
+[181,'බ්‍රිතාන්‍යයට එරෙහිව සටන් කළ ඉන්දියානු නායකයන්','සුරේන්ද්‍රනාත් බැනර්ජි, බාල් ගංගාධර් තිලක්, මහත්මා ගාන්ධි, ජවහර්ලාල් නේරු','59'],
+[182,'1927 දී ලංකාවට පැමිණි ඉන්දීය නායකයා','මහත්මා ගාන්ධි','59'],
+[183,'1920 ආණ්ඩුක්‍රමය හඳුන්වා දුන් කාලයේ ආණ්ඩුකාරයා','විලියම් මැනිං','61'],
+[184,'1924 ආණ්ඩුක්‍රමයට (…–ඩෙවොන්ෂයර්) නම ලැබුණු ආණ්ඩුකාරයා','විලියම් මැනිං','61'],
+[185,'1927 කොමිසමේ සභාපති; 1931 ආණ්ඩුක්‍රමයට නම ලැබූයේ','ඩොනමෝර් සාමිවරයා','62'],
+[186,'1930 දශකයේ සූරියමල් ව්‍යාපාරයට නායකත්වය දුන් වාමාංශිකයන්','ආචාර්ය එන්.එම්. පෙරේරා, ආචාර්ය කොල්වින් ආර්. ද සිල්වා','64, 65'],
+[187,'1944–45 නව ආණ්ඩුක්‍රමය පිළිබඳ කොමිසමේ නායකයා','සෝල්බරි සාමිවරයා','66'],
+[188,'ඇමති මණ්ඩලයේ කෘෂිකර්ම ඇමති; ස්වාධීන ලංකාවේ පළමු අගමැති','ඩී.එස්. සේනානායක','65, 83']]},
+{g:11,n:5,t:'සමාජ හා ආර්ථික වෙනස්වීම්',q:[
+[189,'1867 දී ලූලකඳුරේ (කන්ද උඩරට) තේ වගාව ආරම්භ කළේ','ජේම්ස් ටේලර්','72'],
+[190,'කම්කරු වෘත්තීය සමිති නායකයා (1922)','ඒ.ඊ. ගුණසිංහ','80'],
+[191,'වෘත්තීය සමිති ව්‍යාපාරයේ නායකයෙක්','නඩේස අයියර්','80',1]]},
+{g:11,n:6,t:'නිදහස',q:[
+[192,'1946 දී එක්සත් ජාතික පක්ෂය පිහිටුවූ; ස්වාධීන ලංකාවේ පළමු අගමැති','ඩී.එස්. සේනානායක','83, 86'],
+[193,'1952 මාර්තු මාසයේ (පියාගේ අභාවයෙන් පසු) අගමැති වූයේ','ඩඩ්ලි සේනානායක','87'],
+[194,'1953 දී අගමැති වූයේ','ජෝන් කොතලාවල','87'],
+[195,'1951 දී ශ්‍රී ලංකා නිදහස් පක්ෂය පිහිටුවූ; 1956 අගමැති','එස්.ඩබ්ලිව්.ආර්.ඩී. බණ්ඩාරනායක','86, 87'],
+[196,'1959 දී බණ්ඩාරනායක ඝාතනයෙන් පසු නිදහස් පක්ෂ නායිකාව','සිරිමාවෝ බණ්ඩාරනායක','86, 89'],
+[197,'1970 දී අගමැති වී 1972 ව්‍යවස්ථාව ගෙනාවේ','සිරිමාවෝ බණ්ඩාරනායක','89'],
+[198,'ශ්‍රී ලංකාවේ පළමු නාමික විධායක ජනාධිපති (1972)','විලියම් ගොපල්ලව','90'],
+[199,'1935 ලංකා සමසමාජ පක්ෂය පිහිටුවූවන්','එන්.එම්. පෙරේරා, කොල්වින් ආර්. ද සිල්වා, පිලිප් ගුණවර්ධන','85'],
+[200,'1943 ලංකා කොමියුනිස්ට් පක්ෂය පිහිටුවූයේ','එස්.ඒ. වික්‍රමසිංහ','85'],
+[201,'1949 ෆෙඩරල් පක්ෂය පිහිටුවූයේ','එස්.ජේ.වී. චෙල්වනායගම්','87'],
+[202,'1956 මහජන එක්සත් පෙරමුණට සම්බන්ධ වූවන් (භාෂා පෙරමුණ/ස්වාධීන)','පිලිප් ගුණවර්ධන, විජයානන්ද දහනායක','87'],
+[203,'1977 මැතිවරණයෙන් බලයට පත් වී 1978 ව්‍යවස්ථාව ගෙනා පළමු විධායක ජනාධිපති','ජේ.ආර්. ජයවර්ධන','92, 96'],
+[204,'1978 ව්‍යවස්ථාවෙන් පසු ජනාධිපතිවරු','ආර්. ප්‍රේමදාස, ඩී.බී. විජේතුංග, චන්ද්‍රිකා කුමාරතුංග, මහින්ද රාජපක්ෂ, මෛත්‍රීපාල සිරිසේන','96'],
+[205,'1978 මහවැලි සංවර්ධන ඇමති','ගාමිණී දිසානායක','101'],
+[206,'වී ගොවිතැන හා ගොවි ජනපද (ගොවි ජනපද සංවර්ධන) ආරම්භ කළේ','ඩී.එස්. සේනානායක','98']]},
+{g:11,n:7,t:'ලෝකයේ විප්ලව',q:[
+[207,'1492 දී බහමාස් දූපත් වෙත පැමිණි නාවිකයා','ක්‍රිස්ටෝෆර් කොලොම්බස්','110'],
+[208,'ඇමරිකා යන නාමය ලැබුණු ගවේෂකයා','ඇමරිගෝ වෙස්පුචි','110'],
+[209,'1764–65 සීනි, මුද්දර, මුදල් පනත් ගෙනා බ්‍රිතාන්‍ය අගමැති','ජෝර්ජ් ග්‍රෙන්විල්','113'],
+[210,'ඇමරිකානු ජනපද හමුදාවේ සේනාධිපති; පළමු ජනාධිපති','ජෝර්ජ් වොෂින්ටන්','116, 117'],
+[211,'විප්ලවයේදී මරණ දඬුවම ලැබූ ප්‍රංශ රජු','දහසයවන ලුවී','118, 125'],
+[212,'දහසයවන ලුවීගේ බිසව; සිරගත කර මරා දමන ලද','මාරි ඇන්ටොයිනට්','120, 125'],
+[213,'“නීතියේ සාරය” කෘතියේ කතෘ; බලය බෙදීම','මොන්ටෙස්කියු','123'],
+[214,'ප්‍රකාශන/අදහස් ප්‍රකාශ කිරීමේ නිදහස ගැන ලියූයේ','වෝල්ටෙයාර්','123'],
+[215,'“සමාජ සම්මුතිය” කෘතියේ කතෘ','රූසෝ','123'],
+[216,'1799 දී ප්‍රංශයේ බලය අල්ලා ගත් නිලධාරියා','නැපෝලියන් බොනපාට්','126'],
+[217,'රුසියාවේ ඒකාධිපති පාලකයා','සාර් (රුසියානු රජු)','126, 127'],
+[218,'1917 ඔක්තෝබර් විප්ලවයේ බොල්ෂෙවික් නායකයා','වී.අයි. ලෙනින්','128, 129'],
+[219,'ලෙනින් සමඟ ඔක්තෝබර් විප්ලවයට නායකත්වය දුන්නේ','ලියොන් ට්‍රොට්ස්කි','129'],
+[220,'1917 මාර්තු විප්ලවයෙන් පසු තාවකාලික රජයේ නායකයා','කෙරෙන්ස්කි','128']]},
+{g:11,n:8,t:'ලෝක මහා සංග්‍රාම',q:[
+[221,'ජර්මනිය එක්සත් කළ නායකයා (1870)','ඔටෝ වොන් බිස්මාක්','133'],
+[222,'1887 දී ජර්මන් අධිරාජයා (කයිසර්)','දෙවන විලියම්','133'],
+[223,'1914 සරයේවෝ හිදී ඝාතනයට ලක් වූ ඔස්ට්‍රියානු කුමරු','ෆ්‍රාන්ස් ෆර්ඩිනන්ඩ් කුමරු','135'],
+[224,'පැරිස් සාම සමුළුවේ ඇමරිකා එක්සත් ජනපද ජනාධිපති','වුඩ්රෝ විල්සන්','138, 139'],
+[225,'පැරිස් සමුළුවේ බ්‍රිතාන්‍ය අගමැති','ලොයිඩ් ජෝර්ජ්','138'],
+[226,'පැරිස් සමුළුවේ ප්‍රංශ අගමැති','ක්ලෙමන්සෝ','138'],
+[227,'පැරිස් සමුළුවේ ඉතාලි අගමැති','විටෝරියෝ ඔලැන්ඩෝ','138'],
+[228,'ජාතීන්ගේ සංගමය (1920) යෝජනා කළේ','වුඩ්රෝ විල්සන්','139'],
+[229,'1933 දී ජර්මනියේ චාන්සලර් වූ නාසි නායකයා; ‘මයින් කැම්ෆ්’ ලියූයේ','ඇඩොල්ෆ් හිට්ලර්','142, 143'],
+[230,'1933 දී ජර්මන් ජනාධිපති','වොන් හින්ඩෙන්බර්ග්','143'],
+[231,'හිට්ලර්ගේ ප්‍රචාරක ඇමති','ගොබෙල්ස්','143'],
+[232,'1922 දී ඉතාලියේ ෆැසිස්ට් නායකයා','බෙනිටෝ මුසෝලිනි','145'],
+[233,'දෙවන ලෝක සංග්‍රාමයේ බ්‍රිතාන්‍ය අගමැති','වින්ස්ටන් චර්චිල්','148'],
+[234,'1941 දී ජපානයට එරෙහිව යුද්ධ ප්‍රකාශ කළ ඇමරිකා ජනාධිපති','ෆ්‍රෑන්ක්ලින් රූස්වෙල්ට්','148, 149'],
+[235,'1945 දී යටත් වූ ජපන් අධිරාජයා','හිරොහිතෝ','151'],
+[236,'යුරෝපයේ ආර්ථික ප්‍රතිසංස්කරණ සැලැස්මට නම ලැබූ ඇමරිකානු රාජ්‍ය ලේකම්','ජෝර්ජ් මාෂල්','152'],
+[237,'1943 ටෙහෙරාන් සමුළුවේ සෝවියට් නායකයා','ජෝසෆ් ස්ටාලින්','154'],
+[238,'1941 අත්ලාන්තික් ප්‍රඥප්තිය අත්සන් කළ නායකයන්','චර්චිල් සහ රූස්වෙල්ට්','153'],
+[239,'නොබැඳි ව්‍යාපාරයේ නායකයන්','ජවහර්ලාල් නේරු, මාෂල් ටිටෝ (යුගෝස්ලාවියාව), ගමාල් අබ්දුල් නසාර් (ඊජිප්තුව)','153']]}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const ITEMS=[];D.forEach(L=>{L.key=L.g+'-'+L.n;L.items=L.q.map(r=>{const it={id:r[0],q:r[1],a:r[2],p:r[3],v:!!r[4],L};ITEMS.push(it);return it})});
+const BYID=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+const KEY='hist1011mcq.v1';
+let S={best:{},miss:[],seen:0,right:0,bestStreak:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let cfg={cnt:10,mode:'p',rev:true,g:10};
+try{Object.assign(cfg,JSON.parse(localStorage.getItem(KEY+'.cfg')||'{}'))}catch(e){}
+const saveCfg=()=>{try{localStorage.setItem(KEY+'.cfg',JSON.stringify(cfg))}catch(e){}};
+
+/* smarter distractors: never overlapping with the answer, ranked by similarity */
+const parts=s=>s.replace(/\(.*?\)/g,'').split(/,|\/| සහ /).map(x=>x.trim()).filter(x=>x.length>3);
+const clash=(a,b)=>{const A=parts(a),B=parts(b);return a===b||A.some(x=>B.some(y=>x.includes(y)||y.includes(x)))};
+const toks=s=>s.replace(/\(.*?\)/g,'').trim().split(/\s+/);
+function sim(a,b){const A=toks(a),B=toks(b);let s=0;if(A[A.length-1]===B[B.length-1])s+=3;if(A[0]===B[0])s+=1.5;A.forEach(t=>{if(B.includes(t))s+=.8});s-=Math.abs(a.length-b.length)/18;if((a.includes(','))===(b.includes(',')))s+=1;return s+Math.random()*1.6}
+function pickD(correct,pool,n){const seen=new Set();const c=pool.filter(x=>{if(seen.has(x)||clash(x,correct))return false;seen.add(x);return true});return c.map(x=>[x,sim(correct,x)]).sort((a,b)=>b[1]-a[1]).slice(0,n+2).map(x=>x[0]).sort(()=>Math.random()-.5).slice(0,n)}
+function build(it){
+ const lp=it.L.items, gp=ITEMS.filter(x=>x.L.g===it.L.g);
+ const canRev=cfg.rev&&!it.a.includes(',')&&lp.filter(x=>!clash(x.a,it.a)).length>=3&&Math.random()<.3;
+ if(canRev){
+  const others=shuf(lp.filter(x=>x!==it&&!clash(x.a,it.a))).slice(0,3).map(x=>x.q);
+  const o=shuf([it.q,...others]);
+  return {id:it.id,rev:1,prompt:'<b>'+esc(it.a)+'</b> ගැන නිවැරදි විස්තරය කුමක්ද?',opts:o,ans:o.indexOf(it.q)};
+ }
+ let d=pickD(it.a,lp.map(x=>x.a),3);
+ if(d.length<3)d=d.concat(pickD(it.a,gp.map(x=>x.a).filter(x=>!d.includes(x)),3-d.length));
+ const o=shuf([it.a,...d]);
+ return {id:it.id,rev:0,prompt:esc(it.q),opts:o,ans:o.indexOf(it.a)};
+}
+
+/* header trim: Kandyan-style petal border drawn with a loop */
+function trim(){const s=$('#trim'),W=s.clientWidth||1200,H=34,n=Math.ceil(W/36);let h='';for(let i=0;i<n;i++){const x=i*36+18;h+=`<path d="M${x} 6 C${x+11} 14 ${x+11} 26 ${x} 32 C${x-11} 26 ${x-11} 14 ${x} 6Z" fill="currentColor" opacity=".9"/><circle cx="${x+18}" cy="22" r="3" fill="currentColor" opacity=".6"/>`}s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=`<rect y="0" width="${W}" height="3" fill="currentColor"/>`+h}
+const ro=new ResizeObserver(trim);ro.observe($('#trim'));
+
+function stats(){const acc=S.seen?Math.round(S.right/S.seen*100):0;
+ $('#stats').innerHTML=[[S.seen,'පිළිතුරු දුන්'],[acc+'%','නිරවද්‍යතාව'],[S.bestStreak,'හොඳම streak']].map(x=>`<div class="st"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}
+function segs(){[['#cnt','cnt'],['#mode','mode']].forEach(([s,k])=>document.querySelectorAll(s+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v)===String(cfg[k]))));
+ document.querySelectorAll('#tabs .tab').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===cfg.g));$('#rev').checked=cfg.rev}
+function home(){stats();segs();
+ $('#grid').innerHTML=D.filter(L=>L.g===cfg.g).map(L=>{const b=S.best[L.key];return `<article class="leaf"><span class="no">${L.n} වන පරිච්ඡේදය</span><h3>${esc(L.t)}</h3><div class="meta"><span>ප්‍රශ්න ${L.items.length}</span><span>${b==null?'තවම කර නැත':'හොඳම ලකුණු '+b+'%'}</span></div><div class="bar"><i style="width:${b||0}%"></i></div><button class="go" data-l="${L.key}">ආරම්භ කරන්න</button></article>`}).join('');
+ const gi=ITEMS.filter(x=>x.L.g===cfg.g).length, miss=S.miss.filter(id=>BYID[id]).length;
+ $('#special').innerHTML=`<div class="sp"><div><h3>මිශ්‍ර අභියෝගය · ${cfg.g} ශ්‍රේණිය</h3><p>සියලු පාඩම්වලින් අහඹු ප්‍රශ්න (${gi})</p></div><button class="go" data-l="mix">අභියෝගය</button></div><div class="sp"><div><h3>දුර්වල තැන් පුහුණුව</h3><p>${miss?'කලින් වැරදුණු ප්‍රශ්න '+miss+'ක්':'වැරදුණු ප්‍රශ්න නැත. නියමයි!'}</p></div><button class="go alt" data-l="weak" ${miss?'':'disabled'}>පුහුණු වන්න</button></div>`}
+
+let Q=null,timer=null;
+function start(key){let pool,title;
+ if(key==='mix'){pool=ITEMS.filter(x=>x.L.g===cfg.g);title='මිශ්‍ර අභියෝගය · '+cfg.g+' ශ්‍රේණිය'}
+ else if(key==='weak'){pool=S.miss.map(id=>BYID[id]).filter(Boolean);title='දුර්වල තැන් පුහුණුව'}
+ else{const L=D.find(x=>x.key===key);pool=L.items;title=L.g+' ශ්‍රේණිය · '+L.n+' වන පරිච්ඡේදය — '+L.t}
+ let list=shuf(pool);if(cfg.cnt)list=list.slice(0,cfg.cnt);
+ Q={key,title,qs:list.map(build),i:0,score:0,pts:0,streak:0,best:0,fifty:1,log:[],mode:cfg.mode,done:false};
+ show('quiz');render();scrollTo(0,0)}
+function show(v){['home','quiz','res'].forEach(x=>$('#'+x).style.display=x===v?'block':'none')}
+const KEYS=['1','2','3','4'];
+function render(){clearInterval(timer);const q=Q.qs[Q.i],it=BYID[q.id];Q.done=false;
+ $('#qtitle').innerHTML=esc(Q.title)+'<small>'+(Q.mode==='t'?'කාලය සහිත ක්‍රමය':'පුහුණු ක්‍රමය')+'</small>';
+ $('#qcount').textContent=(Q.i+1)+' / '+Q.qs.length;$('#qscore').textContent='ලකුණු '+Q.pts;
+ $('#qstreak').innerHTML='<i class="flame"></i>'+Q.streak;$('#qstreak').classList.toggle('hot',Q.streak>=3);
+ $('#qprog').style.width=(Q.i/Q.qs.length*100)+'%';
+ $('#qkind').textContent=q.rev?'නම → විස්තරය':'මෙම විස්තරයට ගැළපෙන්නේ කවුද / කුමක්ද?';
+ $('#qpage').textContent=it.L.g+' ශ්‍රේණිය · පරි. '+it.L.n;
+ $('#qprompt').innerHTML=q.prompt;
+ $('#opts').innerHTML=q.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${k+1}</span><span>${esc(o)}</span></button>`).join('');
+ $('#fifty').disabled=!Q.fifty;$('#fb').style.display='none';
+ $('#tbar').style.display=Q.mode==='t'?'block':'none';
+ if(Q.mode==='t'){const T=25000,t0=Date.now();Q.t0=t0;const f=$('#tfill');f.style.width='100%';
+  timer=setInterval(()=>{const r=Math.max(0,1-(Date.now()-t0)/T);f.style.width=r*100+'%';f.style.background=r<.3?'var(--bad)':'var(--gold)';if(r<=0){clearInterval(timer);answer(-1)}},100)}}
+function answer(k){if(Q.done)return;Q.done=true;clearInterval(timer);const q=Q.qs[Q.i],it=BYID[q.id],ok=k===q.ans;
+ document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===q.ans)b.classList.add('ok');else if(j===k)b.classList.add('bad')});
+ S.seen++;if(ok){S.right++;Q.score++;Q.streak++;Q.best=Math.max(Q.best,Q.streak);S.bestStreak=Math.max(S.bestStreak,Q.streak);
+  let p=10+Math.min(Q.streak-1,5)*2;if(Q.mode==='t')p+=Math.round(Math.max(0,1-(Date.now()-Q.t0)/25000)*10);Q.pts+=p;S.miss=S.miss.filter(x=>x!==it.id)}
+ else{Q.streak=0;if(!S.miss.includes(it.id))S.miss.push(it.id)}
+ Q.log.push({id:it.id,ok,pick:k<0?null:q.opts[k],right:q.opts[q.ans],rev:q.rev});save();
+ const praise=['නිවැරදියි!','විශිෂ්ටයි!','නියමයි!','ඉතා හොඳයි!'];
+ const fb=$('#fb');fb.className='fb'+(ok?'':' bad');fb.style.display='block';
+ fb.innerHTML=`<h3>${ok?praise[Math.random()*4|0]+(Q.streak>=3?' · '+Q.streak+' අඛණ්ඩව':''):(k<0?'කාලය අවසන්!':'වැරදියි')}</h3>
+ <p><b>${esc(it.a)}</b> — ${esc(it.q)}</p><p class="src">පෙළපොතේ පිටුව: ${esc(it.p)} · ${it.L.g} ශ්‍රේණිය, ${it.L.n} වන පරිච්ඡේදය</p>
+ ${it.v?'<p class="warn">සටහන: මෙම පිළිතුර පෙළපොතෙන් නැවත තහවුරු කරගන්න (PDF හි සලකුණු කර ඇත).</p>':''}
+ <button class="go next" id="nx">${Q.i+1<Q.qs.length?'ඊළඟ ප්‍රශ්නය':'ප්‍රතිඵල බලන්න'}</button>`;
+ $('#qscore').textContent='ලකුණු '+Q.pts;$('#qstreak').innerHTML='<i class="flame"></i>'+Q.streak;$('#qstreak').classList.toggle('hot',Q.streak>=3);
+ $('#qprog').style.width=((Q.i+1)/Q.qs.length*100)+'%';$('#nx').focus({preventScroll:true});fb.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function next(){if(!Q.done)return;Q.i++;if(Q.i<Q.qs.length)render();else results()}
+function fifty(){if(!Q.fifty||Q.done)return;Q.fifty=0;$('#fifty').disabled=true;const q=Q.qs[Q.i];
+ shuf([0,1,2,3].filter(j=>j!==q.ans&&j<q.opts.length)).slice(0,2).forEach(j=>{const b=document.querySelector(`.opt[data-k="${j}"]`);b.classList.add('gone');b.disabled=true})}
+function star(f){return `<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="${f?'var(--gold)':'var(--line)'}"/></svg>`}
+function results(){const n=Q.qs.length,pct=Math.round(Q.score/n*100);
+ if(Q.key!=='weak'&&Q.key!=='mix'){S.best[Q.key]=Math.max(S.best[Q.key]||0,pct)}save();
+ const st=pct>=90?3:pct>=70?2:pct>=50?1:0;
+ const msg=['තව පුහුණු වන්න — ඔබට පුළුවන්!','හොඳ ආරම්භයක්!','ඉතා හොඳයි!','විශිෂ්ටයි! ඔබ මේ පාඩමේ ප්‍රවීණයෙක්!'][st];
+ const R=70,C=2*Math.PI*R,wrong=Q.log.filter(x=>!x.ok);
+ $('#res').innerHTML=`<div class="rtop"><svg class="ring" viewBox="0 0 170 170"><circle cx="85" cy="85" r="${R}" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="85" cy="85" r="${R}" fill="none" stroke="var(--red)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 85 85)"/><text x="85" y="95" text-anchor="middle" font-size="36" fill="currentColor">${pct}%</text></svg>
+ <div><h2>${msg}</h2><div class="stars">${[0,1,2].map(i=>star(i<st)).join('')}</div>
+ <p>${esc(Q.title)} · නිවැරදි ${Q.score} / ${n} · ලකුණු ${Q.pts} · හොඳම streak ${Q.best}</p>
+ <div class="btns"><button class="go" id="again">නැවත උත්සාහ කරන්න</button>${wrong.length?'<button class="go alt" id="redo">වැරදුණු ඒවා පමණක් ('+wrong.length+')</button>':''}<button class="go alt" id="back">මුල් පිටුවට</button></div></div></div>
+ ${wrong.length?'<h3 style="margin-top:30px;font-size:24px">වැරදුණු ප්‍රශ්න සමාලෝචනය</h3><div class="rv">'+wrong.map(w=>{const it=BYID[w.id];return `<div>${esc(it.q)}<br><span class="c">${esc(it.a)}</span>${w.pick?' · <span class="y">ඔබේ පිළිතුර: '+esc(w.pick)+'</span>':' · <span class="y">පිළිතුරක් නැත</span>'}<br><small>පිටුව ${esc(it.p)}${it.v?' · පෙළපොතෙන් තහවුරු කරගන්න':''}</small></div>`}).join('')+'</div>':''}`;
+ show('res');scrollTo(0,0);if(pct>=80)confetti();
+ $('#again').onclick=()=>start(Q.key);$('#back').onclick=()=>{show('home');home()};
+ const rd=$('#redo');if(rd)rd.onclick=()=>{const ids=wrong.map(w=>w.id);Q={key:'weak',title:'වැරදුණු ප්‍රශ්න නැවත',qs:shuf(ids.map(i=>build(BYID[i]))),i:0,score:0,pts:0,streak:0,best:0,fifty:1,log:[],mode:Q.mode,done:false};show('quiz');render()}}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=$('#cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+ const cols=['#f4a259','#127a86','#4fd1bf','#ffd29a'],P=Array.from({length:120},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:Math.random()*2-1,vy:2+Math.random()*3,r:Math.random()*6.28,c:cols[Math.random()*4|0]}));
+ let f=0;(function tick(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-4,-7,8,14);x.restore()});if(++f<200)requestAnimationFrame(tick);else x.clearRect(0,0,c.width,c.height)})()}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.closest('#cnt')){cfg.cnt=+b.dataset.v;saveCfg();segs()}
+ else if(b.closest('#mode')){cfg.mode=b.dataset.v;saveCfg();segs()}
+ else if(b.closest('#tabs')){cfg.g=+b.dataset.g;saveCfg();home()}
+ else if(b.dataset.l&&!b.disabled)start(b.dataset.l);
+ else if(b.classList.contains('opt'))answer(+b.dataset.k);
+ else if(b.id==='nx')next();
+ else if(b.id==='fifty')fifty();
+ else if(b.id==='quit'){clearInterval(timer);show('home');home()}});
+$('#rev').addEventListener('change',e=>{cfg.rev=e.target.checked;saveCfg()});
+document.addEventListener('keydown',e=>{if($('#quiz').style.display!=='block')return;const k=KEYS.indexOf(e.key);
+ if(k>=0&&!Q.done){const b=document.querySelector(`.opt[data-k="${k}"]`);if(b&&!b.disabled)answer(k)}
+ else if(e.key==='Enter'&&Q.done&&e.target.id!=='nx'){e.preventDefault();next()}});
+show('home');home();
+}
+</script>
+</body>
+</html>
