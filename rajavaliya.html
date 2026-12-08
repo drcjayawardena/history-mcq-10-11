@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ශ්‍රී ලංකා රාජාවලිය</title>
-<meta name="claude:search" content="An interactive Sinhala timeline of Sri Lankan kings and kingdoms for grade 10 and 11 history, from Anuradhapura to Kandy. Learners drag a year slider or press play to travel along a colour-banded time ribbon, seeing the kingdoms, rulers, events and kinship with previous and next kings for that year, or tap a ruler to see reign years, key deeds with textbook page numbers, and a relationship map of parents, spouses, ministers, rivals and successors. Links back to a companion history quiz. Also known as a king list, royal genealogy, dynasty chart or family tree explorer.">
+<meta name="claude:search" content="An interactive Sinhala timeline of Sri Lankan kings and kingdoms for grade 10 and 11 history, from Anuradhapura to Kandy. A modern frosted-glass design over a soft aurora gradient. Learners pick a king from a dropdown or drag a year slider or press play to travel along a colour-banded time ribbon, seeing the kingdoms, rulers, events and kinship with previous and next kings for that year, or tap a ruler to see reign years, key deeds with textbook page numbers, and a relationship map of parents, spouses, ministers, rivals and successors. Links back to a companion history quiz. Also known as a king list, royal genealogy, dynasty chart or family tree explorer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Serif+Sinhala:wght@700;800&display=swap" rel="stylesheet">
@@ -12,19 +12,20 @@
 /* VOICE everyday study, calm and smart, same family as the quiz page
    IDEA a royal chronicle (vamsa) turned into a living map of who came when and who was whose
    PICTURE a time ribbon with kingdoms as coloured bands and every ruler a dot; below, a relationship map around the chosen ruler
-   COLOUR misty aqua ground, teal header, one colour per kingdom, coral-amber highlight; one light palette always
+   COLOUR aurora of aqua, peach and periwinkle behind frosted-glass panels; one colour per kingdom, coral-amber highlight
    TYPE Noto Serif Sinhala display + Noto Sans Sinhala text
    LAYOUT header, full-width ribbon, then list (left) and sticky detail with map (right); phones stack ribbon, detail, list */
-:root{color-scheme:light;--bg:#eef5f5;--card:#fff;--card2:#e3f0f0;--ink:#11313a;--mute:#56727a;--pri:#127a86;--pri2:#0c5e69;--acc:#f4a259;--line:#d3e5e6;--x:#8a9aa0;--shadow:0 8px 24px rgba(17,80,90,.10)}
+:root{color-scheme:light;--bg:#e6f2f3;--card:rgba(255,255,255,.62);--card2:rgba(255,255,255,.45);--glass:rgba(255,255,255,.55);--edge:rgba(255,255,255,.75);--ink:#11313a;--mute:#56727a;--pri:#127a86;--pri2:#0c5e69;--acc:#f4a259;--line:#d3e5e6;--x:#8a9aa0;--shadow:0 8px 24px rgba(17,80,90,.10)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Sinhala",system-ui,sans-serif;overflow-x:clip}
+html{background:#e6f2f3}
+body{background:radial-gradient(60vmax 50vmax at 0% 0%,rgba(33,153,143,.45),transparent 60%),radial-gradient(50vmax 45vmax at 100% 8%,rgba(244,162,89,.38),transparent 60%),radial-gradient(60vmax 50vmax at 70% 100%,rgba(96,140,220,.35),transparent 60%),radial-gradient(40vmax 40vmax at 10% 80%,rgba(155,90,134,.18),transparent 60%),#e6f2f3;background-attachment:fixed;min-height:100vh;color:var(--ink);font:16px/1.6 "Noto Sans Sinhala",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Noto Serif Sinhala","Noto Sans Sinhala",serif;line-height:1.15;margin:0;text-wrap:balance}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-header{background:linear-gradient(120deg,#0b5563 0%,#127a86 55%,#21998f 100%);color:#fff}
+header{background:linear-gradient(120deg,rgba(11,85,99,.88) 0%,rgba(18,122,134,.78) 55%,rgba(33,153,143,.70) 100%);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.35)}
 header .wrap{display:flex;justify-content:space-between;align-items:end;gap:16px 28px;flex-wrap:wrap}
 header h1{font-size:clamp(30px,4.6vw,48px)}
 header .xlink{display:inline-flex;align-items:center;min-height:40px;margin-top:12px;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:600;text-decoration:none}
@@ -33,7 +34,7 @@ header p{margin:8px 0 0;color:#d4eef0;max-width:62ch}
 .legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:#d4eef0}
 .legend i{display:inline-block;width:22px;height:0;border-top:3px solid #fff;vertical-align:middle;margin-right:6px}
 .legend i.d{border-top:3px dashed rgba(255,255,255,.7)}
-.rib{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:16px 18px 10px;margin-top:-6px}
+.rib{background:var(--glass);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid var(--edge);border-radius:20px;box-shadow:var(--shadow);padding:16px 18px 10px;margin-top:-6px}
 .rib h2{font-size:20px;margin-bottom:2px}
 .rib .note{font-size:13px;color:var(--mute);margin:0 0 6px}
 .fig{position:relative;height:210px}
@@ -41,18 +42,22 @@ header p{margin:8px 0 0;color:#d4eef0;max-width:62ch}
 .fig text{font-size:13px;fill:var(--mute)}
 .fig .kl{font-size:13px;font-weight:700;fill:#fff;pointer-events:none}
 .dot{cursor:pointer;transition:r .15s}
+.pickr{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 10px}
+.pickr label{font-weight:700;color:var(--pri2)}
+.pickr select{flex:1 1 260px;font:inherit;font-size:16px;color:var(--ink);padding:10px 40px 10px 14px;min-height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23127a86' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;appearance:none;box-shadow:0 4px 14px rgba(17,80,90,.10);cursor:pointer}
+.rc.sel{box-shadow:0 0 0 2px var(--acc),0 10px 26px rgba(17,80,90,.14)}
 .scrub{display:flex;align-items:center;gap:12px;margin-top:4px}
 .scrub input{flex:1;accent-color:var(--acc);height:32px}
 .scrub output{font-weight:800;font-size:18px;min-width:7.5em;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .play{border:0;border-radius:999px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-weight:700;padding:8px 16px;min-height:44px;white-space:nowrap}
-.now{margin-top:18px;background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:18px clamp(16px,2.4vw,26px)}
+.now{margin-top:18px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid var(--edge);border-radius:22px;box-shadow:var(--shadow);padding:18px clamp(16px,2.4vw,26px)}
 .nh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
 .nh h2{font-size:clamp(26px,3.4vw,38px)}
 .nh p{margin:0;color:var(--mute)}
 .ks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
 .ks span{color:#fff;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:600}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;margin-top:12px}
-.rc{border:1px solid var(--line);border-radius:18px;padding:14px 16px;background:linear-gradient(180deg,#fff,#f6fbfb)}
+.rc{border:1px solid var(--edge);border-radius:18px;padding:14px 16px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.55))}
 .rc h3{font-size:21px}
 .rc h3 button{border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
 .rc .sp{font-size:14px;color:var(--mute);margin:2px 0 8px}
@@ -65,27 +70,27 @@ header p{margin:8px 0 0;color:#d4eef0;max-width:62ch}
 .gapn{color:var(--mute);font-size:14px}
 .ev{margin:10px 0 0;padding-left:20px}.ev li{margin:3px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px 6px 10px;font-size:14px;min-height:36px;display:inline-flex;align-items:center;gap:7px}
+.chip{border:1px solid var(--edge);background:var(--card);border-radius:999px;padding:6px 12px 6px 10px;font-size:14px;min-height:36px;display:inline-flex;align-items:center;gap:7px}
 .chip b{width:12px;height:12px;border-radius:50%;flex:none}
 .chip[aria-pressed=false]{opacity:.45}
 .main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;margin-top:22px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.tools input[type=search]{flex:1 1 180px;font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-height:44px}
+.tools input[type=search]{flex:1 1 180px;font-size:16px;padding:10px 14px;border:1px solid var(--edge);border-radius:12px;background:var(--card);min-height:44px}
 .chk{display:inline-flex;gap:8px;align-items:center;font-size:14px;min-height:44px}
 .chk input{width:18px;height:18px;accent-color:var(--pri)}
 .grp{margin-bottom:16px}
-.gh{display:flex;align-items:center;gap:10px;padding:6px 4px;position:sticky;top:0;background:var(--bg);z-index:2}
+.gh{display:flex;align-items:center;gap:10px;padding:6px 10px;position:sticky;top:0;background:rgba(230,242,243,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:12px;z-index:2}
 .gh b{width:14px;height:14px;border-radius:4px;flex:none}
 .gh h3{font-size:18px;flex:1}
 .gh span{font-size:13px;color:var(--mute);white-space:nowrap}
-.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:9px 12px;margin-top:6px;min-height:48px;transition:transform .15s,border-color .15s}
+.row{border-color:var(--edge)!important;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:9px 12px;margin-top:6px;min-height:48px;transition:transform .15s,border-color .15s}
 .row:hover{transform:translateX(3px);border-color:var(--pri)}
-.row[aria-current=true]{border:2px solid var(--pri);background:#f3fbfb}
+.row[aria-current=true]{border:2px solid var(--pri)!important;background:rgba(255,255,255,.88)}
 .row .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
 .row .y{font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
-.row.p{background:transparent;border-style:dashed}
+.row.p{background:rgba(255,255,255,.28);border-style:dashed}
 .row.p .n{background:var(--card2)!important;color:var(--mute)}
-.det{position:sticky;top:12px;background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:20px clamp(16px,2.4vw,26px)}
+.det{position:sticky;top:12px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid var(--edge);border-radius:22px;box-shadow:var(--shadow);padding:20px clamp(16px,2.4vw,26px)}
 .dh{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap}
 .dh h2{font-size:clamp(26px,3vw,34px)}
 .kb{display:inline-flex;align-items:center;gap:6px;color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;margin-top:8px}
@@ -94,21 +99,21 @@ header p{margin:8px 0 0;color:#d4eef0;max-width:62ch}
 .tag.pdf{background:#d8f0ee;color:#0c5e69}
 .tag.x{background:#fdebd9;color:#8a4a12}
 .nav{display:flex;gap:8px}
-.nav button{border:1px solid var(--line);background:var(--card2);border-radius:12px;min-width:44px;min-height:44px;font-size:14px;padding:0 12px;font-weight:600}
+.nav button{border:1px solid var(--edge);background:var(--card2);border-radius:12px;min-width:44px;min-height:44px;font-size:14px;padding:0 12px;font-weight:600}
 .nav button:disabled{opacity:.35;cursor:default}
-.map{position:relative;height:400px;margin:14px 0 4px;background:radial-gradient(circle at 50% 50%,#f3fbfb 0,#fff 70%);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.map{position:relative;height:400px;margin:14px 0 4px;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.75) 0,rgba(255,255,255,.35) 75%);border:1px solid var(--edge);border-radius:18px;overflow:hidden}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
-.node{position:absolute;transform:translate(-50%,-50%);border:1px solid var(--line);background:#fff;border-radius:14px;padding:6px 8px;text-align:center;box-shadow:0 4px 12px rgba(17,80,90,.10);line-height:1.3;transition:left .35s ease,top .35s ease}
+.node{position:absolute;transform:translate(-50%,-50%);border:1px solid var(--edge);background:rgba(255,255,255,.9);border-radius:14px;padding:6px 8px;text-align:center;box-shadow:0 4px 12px rgba(17,80,90,.10);line-height:1.3;transition:left .35s ease,top .35s ease}
 .node b{display:block;font-size:14px}
 .node small{display:block;font-size:12px;color:var(--mute);font-weight:600}
-.node.me{border:2px solid var(--pri);background:#f3fbfb;z-index:2}
+.node.me{border:2px solid var(--pri);background:rgba(243,251,251,.96);z-index:2}
 .node.me b{font-size:16px}
 .node:hover{border-color:var(--pri)}
 .empty{position:absolute;inset:auto 0 18px;text-align:center;font-size:14px;color:var(--mute)}
 .sec{margin-top:16px}
 .sec h3{font-size:18px;margin-bottom:6px}
 .rl{display:grid;gap:6px}
-.rl button{display:flex;justify-content:space-between;gap:10px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 12px;min-height:44px;align-items:center}
+.rl button{display:flex;justify-content:space-between;gap:10px;text-align:left;border:1px solid var(--edge);background:rgba(255,255,255,.5);border-radius:12px;padding:8px 12px;min-height:44px;align-items:center}
 .rl button{flex-wrap:wrap}
 .rl button span{color:var(--mute);font-size:14px;text-align:right}
 ul.dd{margin:0;padding-left:20px}
@@ -138,6 +143,7 @@ ul.dd small{color:var(--mute);white-space:nowrap}
    <h2>කාල රේඛාව</h2>
    <p class="note">ස්ලයිඩරය අදින්න, කාල රේඛාවේ ඕනෑම තැනක් ඔබන්න, නැතහොත් “▶ ගමන” ඔබා රජවරුන් අතරින් ගමන් කරන්න. ක්‍රි.ව. 1000 න් පසු කාලය විශාල කර ඇත; රාජධානි කාල සීමා ආසන්නයි. ◆ = වර්ෂය සඳහන් සිදුවීම.</p>
    <div class="fig" id="fig"><svg id="tl"></svg></div>
+   <div class="pickr"><label for="rsel">රජු තෝරන්න</label><select id="rsel"></select></div>
    <div class="scrub"><button class="play" id="play" aria-label="කාල ගමන ආරම්භ කරන්න">▶ ගමන</button><input type="range" id="yr" min="0" max="1000" step="1" aria-label="වර්ෂය තෝරන්න"><output id="yo"></output></div>
    <div class="chips" id="chips"></div>
   </section>
@@ -322,7 +328,7 @@ function list(){const ql=q.trim();let n=0;
   if(!items.length)return '';let i=0;
   return `<div class="grp"><div class="gh"><b style="background:${k.c}"></b><h3>${esc(k.n)}</h3><span>${k.s==null?'':fy(k.s)+' – '+k.e+' (ආසන්න)'}</span></div>`+items.map(p=>{n++;const num=p.r?++i:'';
    return `<button class="row${p.r?'':' p'}" data-id="${p.id}" aria-current="${p.id===sel}"><span class="n" style="background:${k.c}">${num||'•'}</span><span>${esc(p.n)}</span><span class="y">${p.r?esc(p.s==null?'—':span(p)):'සම්බන්ධ පුද්ගලයා'}</span></button>`}).join('')+'</div>'}).join('')||'<p>ගැළපෙන නමක් නැත.</p>'}
-function detail(){const p=BY[sel],k=KM[p.k],rs=rels(sel);
+function detail(){const p=BY[sel],k=KM[p.k],rs=rels(sel);const dd=$('#rsel');if(dd)dd.value=p.r?sel:'';
  const kr=rulers,gi=kr.indexOf(p);
  $('#det').innerHTML=`<div class="dh"><div><h2>${esc(p.n)}</h2><span class="kb" style="background:${k.c}">${esc(k.n)} ${p.r?'· රජ/පාලක':'· සම්බන්ධ පුද්ගලයා'}</span>
   <div class="yr">${p.r?esc(span(p))+(p.s!=null?(p.x?'<span class="tag x">අමතර වර්ෂ</span>':'<span class="tag pdf">PDF</span>'):''):''}</div></div>
@@ -348,14 +354,16 @@ const at=(k,y)=>PP.filter(p=>p.k===k&&p.r&&p.s!=null&&p.s<=y&&y<=p.e);
 function kin(a,b){const r=R.find(x=>(x[0]===a&&x[1]===b)||(x[0]===b&&x[1]===a));if(!r)return null;return {role:r[0]===a?r[2]:r[3],pg:r[4]}}
 function kinRow(lbl,o,cur){if(!o)return `<span class="l">${lbl}</span><span class="gapn">— නැත</span>`;const k=kin(o.id,cur.id);
  return `<span class="l">${lbl}</span><span><button data-id="${o.id}">${esc(o.n)}</button> <span class="gapn">(${esc(span(o))})</span>${k?`<em class="${k.pg?'ok':''}">${esc(k.role)}${k.pg?'':' · අමතර'}</em>`:'<em>නෑදෑකම PDF හි නැත</em>'}</span>`}
-function card(p){const kr=kingdomRulers(p.k).filter(x=>x.s!=null),i=kr.indexOf(p),pv=kr[i-1],nx=kr[i+1];
- return `<div class="rc" style="border-top:4px solid ${KM[p.k].c}"><h3><button data-id="${p.id}">${esc(p.n)}</button></h3><div class="sp">${esc(KM[p.k].n)} · ${esc(span(p))}${p.x?' <span class="tag x">අමතර වර්ෂ</span>':''}</div>
+function card(p){const kr=kingdomRulers(p.k).filter(x=>x.s!=null),i=kr.indexOf(p),pv=i>0?kr[i-1]:null,nx=i>=0?kr[i+1]:null;
+ return `<div class="rc${p.id===sel?' sel':''}" style="border-top:4px solid ${KM[p.k].c}"><h3><button data-id="${p.id}">${esc(p.n)}</button></h3><div class="sp">${esc(KM[p.k].n)} · ${esc(span(p))}${p.x?' <span class="tag x">අමතර වර්ෂ</span>':''}</div>
  <h4>පාලන කාලයේ වැදගත් සිදුවීම්</h4><ul class="ev">${p.d.map(([t,pg])=>`<li>${esc(t)} ${pg?'<small class="gapn">· '+esc(pg)+'</small>':'<span class="tag x">අමතර</span>'}</li>`).join('')}</ul>
  <h4>පෙර හා පසු රජවරු සමඟ නෑදෑකම</h4><div class="kin">${kinRow('පෙර රජු',pv,p)}${kinRow('ඊළඟ රජු',nx,p)}</div></div>`}
-function renderNow(){const ks=KS.filter(k=>k.s!=null&&k.s<=Y&&Y<=k.e);
+function renderNow(){const sp=BY[sel];if(sp&&sp.r&&sp.s==null){$('#now').innerHTML=`<div class="nh"><h2>${esc(sp.n)}</h2><p>පාලන වර්ෂ PDF හි සඳහන් නැත</p></div><div class="cards">${card(sp)}</div>`;return [sp]}
+ const ks=KS.filter(k=>k.s!=null&&k.s<=Y&&Y<=k.e);
  const rs=[];let gaps='';
  ks.filter(k=>on.has(k.k)).forEach(k=>{const a=at(k.k,Y);if(a.length)rs.push(...a);else{const kr=kingdomRulers(k.k).filter(x=>x.s!=null),b=kr.filter(x=>x.e<Y).pop(),f=kr.find(x=>x.s>Y);
   gaps+=`<p class="gapn">${esc(k.n)}: මෙම වර්ෂයේ රජු පිළිබඳ දත්ත නැත${b?' · පෙර: <b>'+esc(b.n)+'</b> ('+esc(span(b))+')':''}${f?' · ඊළඟ: <b>'+esc(f.n)+'</b> ('+esc(span(f))+')':''}</p>`}});
+ rs.sort((a,b)=>(b.id===sel)-(a.id===sel));
  const near=EV.filter(e=>Math.abs(e.y-Y)<=12).slice(0,4);
  $('#now').innerHTML=`<div class="nh"><h2>${esc(fy(Y))}</h2><p>${ks.length?'මෙම වර්ෂයේ පැවති රාජධානි':'මෙම වර්ෂයට ගැළපෙන රාජධානියක් දත්තවල නැත'}</p></div>
  <div class="ks">${ks.map(k=>`<span style="background:${k.c}">${esc(k.n)}</span>`).join('')}</div>
@@ -370,7 +378,7 @@ function playStep(){const nx=rulers.find(p=>on.has(p.k)&&p.s>Y);if(!nx){stop();r
 function stop(){clearInterval(playing);playing=null;$('#play').textContent='▶ ගමන'}
 let ro2=null;
 function pick(id,scroll){if(!BY[id])return;sel=id;if(!on.has(BY[id].k)){on.add(BY[id].k);chips()}
- const pp=BY[id];if(pp.r&&pp.s!=null){Y=Math.round((pp.s+pp.e)/2);$('#yr').value=Math.round(sx(Y,1)*1000);$('#yo').textContent=fy(Y);renderNow()}
+ const pp=BY[id];if(pp.r&&pp.s==null)renderNow();if(pp.r&&pp.s!=null){Y=Math.round((pp.s+pp.e)/2);$('#yr').value=Math.round(sx(Y,1)*1000);$('#yo').textContent=fy(Y);renderNow()}
  drawTL();list();detail();
  if(ro2)ro2.disconnect();ro2=new ResizeObserver(drawMap);ro2.observe($('#map'));
  if(scroll&&innerWidth<=860)$('#det').scrollIntoView({behavior:'smooth',block:'start'});
@@ -388,6 +396,8 @@ $('#q').addEventListener('input',e=>{q=e.target.value;list()});
 $('#only').addEventListener('change',e=>{only=e.target.checked;list()});
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1)});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(BY[h]&&h!==sel)pick(h)});
+$('#rsel').innerHTML='<option value="">— රජෙකු තෝරන්න —</option>'+KS.map(k=>{const rs=kingdomRulers(k.k);return rs.length?`<optgroup label="${esc(k.n)}">${rs.map(p=>`<option value="${p.id}">${esc(p.n)} · ${esc(p.s==null?'වර්ෂ නැත':span(p))}</option>`).join('')}</optgroup>`:''}).join('');
+$('#rsel').addEventListener('change',e=>{const id=e.target.value;if(!id)return;stop();pick(id);$('#now').scrollIntoView({behavior:'smooth',block:'start'})});
 chips();const h0=location.hash.slice(1);pick(BY[h0]?h0:'pb6');if(!BY[h0]||!BY[h0].r)setYear(Y);
 }
 </script>
