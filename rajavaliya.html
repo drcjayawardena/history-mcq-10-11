@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ශ්‍රී ලංකා රාජාවලිය</title>
+<meta name="claude:search" content="An interactive Sinhala timeline of Sri Lankan kings and kingdoms for grade 10 and 11 history, from Anuradhapura to Kandy. Learners tap a ruler on a colour-banded time ribbon or list to see reign years, key deeds with textbook page numbers, and a relationship map of parents, spouses, ministers, rivals and successors. Links back to a companion history quiz. Also known as a king list, royal genealogy, dynasty chart or family tree explorer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Serif+Sinhala:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, calm and smart, same family as the quiz page
+   IDEA a royal chronicle (vamsa) turned into a living map of who came when and who was whose
+   PICTURE a time ribbon with kingdoms as coloured bands and every ruler a dot; below, a relationship map around the chosen ruler
+   COLOUR misty aqua ground, teal header, one colour per kingdom, coral-amber highlight; one light palette always
+   TYPE Noto Serif Sinhala display + Noto Sans Sinhala text
+   LAYOUT header, full-width ribbon, then list (left) and sticky detail with map (right); phones stack ribbon, detail, list */
+:root{color-scheme:light;--bg:#eef5f5;--card:#fff;--card2:#e3f0f0;--ink:#11313a;--mute:#56727a;--pri:#127a86;--pri2:#0c5e69;--acc:#f4a259;--line:#d3e5e6;--x:#8a9aa0;--shadow:0 8px 24px rgba(17,80,90,.10)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Sinhala",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif Sinhala","Noto Sans Sinhala",serif;line-height:1.15;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:linear-gradient(120deg,#0b5563 0%,#127a86 55%,#21998f 100%);color:#fff}
+header .wrap{display:flex;justify-content:space-between;align-items:end;gap:16px 28px;flex-wrap:wrap}
+header h1{font-size:clamp(30px,4.6vw,48px)}
+header .xlink{display:inline-flex;align-items:center;min-height:40px;margin-top:12px;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:600;text-decoration:none}
+header .xlink:hover{background:rgba(255,255,255,.26)}
+header p{margin:8px 0 0;color:#d4eef0;max-width:62ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:#d4eef0}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid #fff;vertical-align:middle;margin-right:6px}
+.legend i.d{border-top:3px dashed rgba(255,255,255,.7)}
+.rib{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:16px 18px 10px;margin-top:-6px}
+.rib h2{font-size:20px;margin-bottom:2px}
+.rib .note{font-size:13px;color:var(--mute);margin:0 0 6px}
+.fig{position:relative;height:210px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font-size:13px;fill:var(--mute)}
+.fig .kl{font-size:13px;font-weight:700;fill:#fff;pointer-events:none}
+.dot{cursor:pointer;transition:r .15s}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px 6px 10px;font-size:14px;min-height:36px;display:inline-flex;align-items:center;gap:7px}
+.chip b{width:12px;height:12px;border-radius:50%;flex:none}
+.chip[aria-pressed=false]{opacity:.45}
+.main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;margin-top:22px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tools input[type=search]{flex:1 1 180px;font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-height:44px}
+.chk{display:inline-flex;gap:8px;align-items:center;font-size:14px;min-height:44px}
+.chk input{width:18px;height:18px;accent-color:var(--pri)}
+.grp{margin-bottom:16px}
+.gh{display:flex;align-items:center;gap:10px;padding:6px 4px;position:sticky;top:0;background:var(--bg);z-index:2}
+.gh b{width:14px;height:14px;border-radius:4px;flex:none}
+.gh h3{font-size:18px;flex:1}
+.gh span{font-size:13px;color:var(--mute);white-space:nowrap}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:9px 12px;margin-top:6px;min-height:48px;transition:transform .15s,border-color .15s}
+.row:hover{transform:translateX(3px);border-color:var(--pri)}
+.row[aria-current=true]{border:2px solid var(--pri);background:#f3fbfb}
+.row .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+.row .y{font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.row.p{background:transparent;border-style:dashed}
+.row.p .n{background:var(--card2)!important;color:var(--mute)}
+.det{position:sticky;top:12px;background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:20px clamp(16px,2.4vw,26px)}
+.dh{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap}
+.dh h2{font-size:clamp(26px,3vw,34px)}
+.kb{display:inline-flex;align-items:center;gap:6px;color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;margin-top:8px}
+.yr{font-size:18px;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px;font-weight:600}
+.tag.pdf{background:#d8f0ee;color:#0c5e69}
+.tag.x{background:#fdebd9;color:#8a4a12}
+.nav{display:flex;gap:8px}
+.nav button{border:1px solid var(--line);background:var(--card2);border-radius:12px;min-width:44px;min-height:44px;font-size:14px;padding:0 12px;font-weight:600}
+.nav button:disabled{opacity:.35;cursor:default}
+.map{position:relative;height:400px;margin:14px 0 4px;background:radial-gradient(circle at 50% 50%,#f3fbfb 0,#fff 70%);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-50%);border:1px solid var(--line);background:#fff;border-radius:14px;padding:6px 8px;text-align:center;box-shadow:0 4px 12px rgba(17,80,90,.10);line-height:1.3;transition:left .35s ease,top .35s ease}
+.node b{display:block;font-size:14px}
+.node small{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.node.me{border:2px solid var(--pri);background:#f3fbfb;z-index:2}
+.node.me b{font-size:16px}
+.node:hover{border-color:var(--pri)}
+.empty{position:absolute;inset:auto 0 18px;text-align:center;font-size:14px;color:var(--mute)}
+.sec{margin-top:16px}
+.sec h3{font-size:18px;margin-bottom:6px}
+.rl{display:grid;gap:6px}
+.rl button{display:flex;justify-content:space-between;gap:10px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 12px;min-height:44px;align-items:center}
+.rl button span{color:var(--mute);font-size:14px;white-space:nowrap}
+ul.dd{margin:0;padding-left:20px}
+ul.dd li{margin:4px 0}
+ul.dd small{color:var(--mute);white-space:nowrap}
+.foot{font-size:14px;color:var(--mute);margin-top:22px}
+@media(max-width:860px){.main{grid-template-columns:1fr}.det{position:static;order:-1}}
+@media(max-width:600px){.fig{height:210px}.map{height:360px}.node b{font-size:13px}.node.me b{font-size:14px}header .wrap{display:block}.legend{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <h1>ශ්‍රී ලංකා රාජාවලිය</h1>
+   <p>අනුරාධපුරයේ සිට මහනුවර දක්වා රජවරුන් වර්ෂ අනුව. රජෙකු තෝරා ඔහුගේ කාලය, වැදගත් සිදුවීම් සහ පවුල්/සම්බන්ධතා සිතියම බලන්න. 10 සහ 11 ශ්‍රේණි ඉතිහාස විෂය නිර්දේශයට අනුව.</p>
+   <a class="xlink" href="index.html">← ඉතිහාස ප්‍රශ්නෝත්තරයට</a>
+  </div>
+  <div class="legend"><span><i></i>PDF / පෙළපොතෙන්</span><span><i class="d"></i>අමතර තොරතුරු — පෙළපොතෙන් තහවුරු කරන්න</span></div>
+ </div>
+</header>
+
+<main class="band" style="padding-top:0">
+ <div class="wrap">
+  <section class="rib" aria-label="කාල රේඛාව">
+   <h2>කාල රේඛාව</h2>
+   <p class="note">ක්‍රි.ව. 1000 න් පසු කාලය පැහැදිලිව පෙනීමට විශාල කර ඇත. රජෙකු තේරීමට තිතක් ඔබන්න. රාජධානි කාල සීමා ආසන්න වශයෙනි.</p>
+   <div class="fig" id="fig"><svg id="tl"></svg></div>
+   <div class="chips" id="chips"></div>
+  </section>
+
+  <div class="main">
+   <section aria-label="රජවරුන් ලැයිස්තුව">
+    <div class="tools">
+     <input type="search" id="q" placeholder="නමකින් සොයන්න… (උදා: පරාක්‍රමබාහු)" aria-label="නමකින් සොයන්න">
+     <label class="chk"><input type="checkbox" id="only"> රජවරුන් පමණක්</label>
+    </div>
+    <div id="list"></div>
+   </section>
+   <aside class="det" id="det" aria-live="polite"></aside>
+  </div>
+  <p class="foot">ප්‍රධාන මූලාශ්‍රය: “ඉතිහාසය – පුද්ගලයන් හා ඔවුන්ගේ විශේෂත්වය (10 සහ 11 ශ්‍රේණි)” PDF ගොනුව. පිටු අංක “10:46” යනු 10 ශ්‍රේණි පෙළපොතේ 46 පිටුවයි. PDF හි නැති වර්ෂ හා පවුල් සබඳතා <span class="tag x">අමතර</span> ලෙස සලකුණු කර ඇත; ඒවා පෙළපොතෙන් තහවුරු කරගන්න. යතුරු පුවරුව: ← → පෙර/ඊළඟ රජු.</p>
+ </div>
+</main>
+
+<script>
+{
+const KS=[
+ {k:'A',n:'අනුරාධපුර',c:'#127a86',s:-543,e:1017},
+ {k:'P',n:'පොළොන්නරුව',c:'#e08a2e',s:1055,e:1232},
+ {k:'D',n:'දඹදෙණිය · යාපහුව · කුරුණෑගල',c:'#4f78b5',s:1232,e:1341},
+ {k:'G',n:'ගම්පොළ',c:'#6f9a3a',s:1341,e:1412},
+ {k:'K',n:'කෝට්ටේ',c:'#d9573a',s:1412,e:1597},
+ {k:'S',n:'සීතාවක',c:'#9b5a86',s:1521,e:1594},
+ {k:'U',n:'මහනුවර (උඩරට)',c:'#0b5563',s:1469,e:1815},
+ {k:'J',n:'යාපනය',c:'#7c6f57',s:null,e:null}];
+const KM=Object.fromEntries(KS.map(k=>[k.k,k]));
+/* id, name, kingdom, start, end, ruler, datesExtra, deeds [text, page or 0] */
+const P=[
+['vijaya','විජය කුමරු','A',-543,-505,1,1,[['මහාවංශයට අනුව ලංකාවට පැමිණි පළමු කුමරු','10:31']]],
+['pandu','පණ්ඩුකාභය රජු','A',-437,-367,1,1,[['මහාවංශයට අනුව ලංකාවේ පළමු රජු ලෙස සැලකේ','10:36'],['අනුරාධපුර නගරය සැලසුම් කළේය','10:36, 93']]],
+['devanam','දේවානම්පියතිස්ස රජු','A',-250,-210,1,1,[['මිහිඳු හිමියන්ගෙන් බුදුදහම ලැබීය','10:37'],['අශෝක රජුගේ මිත්‍ර රජු','10:37']]],
+['ashoka','අශෝක අධිරාජයා (ඉන්දියාව)','A',null,null,0,0,[['දේවානම්පියතිස්ස රජුගේ සමකාලීන ඉන්දීය අධිරාජයා','10:37']]],
+['mihindu','මිහිඳු මහරහතන් වහන්සේ','A',null,null,0,0,[['බුදුදහම මෙරටට ගෙන ආ මහරහතන් වහන්සේ','10:54']]],
+['sanga','සංඝමිත්තා තෙරණිය','A',null,null,0,0,[['ශ්‍රී මහා බෝධි ශාඛාව ගෙන ආ භික්ෂුණිය (තහවුරු කරන්න)','10:53–54']]],
+['elara','එළාර','A',-205,-161,1,1,[['අනුරාධපුරයේ බලය අල්ලාගෙන සිටි දකුණු ඉන්දීය චෝල පාලකයා','10:40']]],
+['kavan','කාවන්තිස්ස රජු (රුහුණ)','A',null,null,0,0,[['රුහුණේ පාලකයා; දුටුගැමුණු රජුගේ පියා','10:40']]],
+['dutu','දුටුගැමුණු රජු','A',-161,-137,1,1,[['එළාරව පරාජය කර රට එක්සේසත් කළේය','10:40–41']]],
+['saliya','සාලිය කුමරු','A',null,null,0,0,[['දුටුගැමුණු රජුගේ පුත්‍රයා','10:85']]],
+['asokam','අශෝකමාලා','A',null,null,0,0,[['සාලිය කුමරුගේ බිරිඳ','10:85']]],
+['valagamba','වළගම්බා රජු','A',-89,-77,1,1,[['ධර්මය (ත්‍රිපිටකය) පොත්පතට ලියවීය','10:55']]],
+['bhatika','භාතිකාභය රජු','A',-22,7,1,0,[['රෝමයට තානාපති නිලධාරීන් යැවූ බව මහාවංශයේ සඳහන්','10:46']]],
+['amanda','අමණ්ඩගාමිණී අභය රජු','A',19,29,1,0,[['‘මාඝාත නීතිය’ (සතුන් මැරීම තහනම) පැනවීය','10:83']]],
+['vasabha','වසභ රජු','A',67,111,1,1,[['ලම්බකණ්ණ වංශයේ ආරම්භක පාලකයා; විශාල වැව් ඉදි කළේය','10:41'],['ඍෂිගිරි පිළිබඳ වල්ලිපුරම් රන්පත් ලිපිය (තහවුරු කරන්න)','10:45–46']]],
+['gaja','ගජබාහු රජු','A',114,136,1,0,[['චේර රාජ්‍යයේ පත්තිනි දේවාල උත්සවයට සහභාගී විය','10:46']]],
+['budda','බුද්ධදාස රජු','A',340,368,1,0,[['රෝහල් ඉදි කර වෛද්‍යවරු පත් කළ වෛද්‍ය රජු','10:46']]],
+['upatissa','උපතිස්ස රජු','A',365,406,1,0,[['ගැබිණි මව්වරුන් සඳහා ‘පසවන්තිනාම සාලා’ ඉදි කළේය','10:46']]],
+['agbo','අග්බෝධි රජු','A',null,null,1,0,[['චීනය සමඟ සබඳතා වර්ධනය විය (වර්ෂ PDF හි නැත)','10:46']]],
+['sena2','දෙවන සේන රජු','A',853,887,1,1,[['මැදිරිගිරි ඇත්වෙහෙරට ඉඩම් පූජා කළේය','10:45']]],
+['kash4','හතරවන කාශ්‍යප රජු','A',898,914,1,0,[['‘උපසග්ගරෝගනාස’ විශේෂ රෝහල ඉදි කළේය','10:46']]],
+['udaya','උදය රජු','A',946,954,1,0,[['හෝපිටිගම ලිපියෙන් වෙළඳ නීති සඳහන්','10:82']]],
+['mah4','සිව්වන මිහිඳු රජු','A',956,972,1,0,[['මිහින්තලා පුවරු ලිපියේ සහ වෙවැල්කැටිය ලිපියේ නීති/දඬුවම්','10:83']]],
+['mah5','පස්වන මිහිඳු රජු','A',982,1029,1,0,[['රෝහල්වලට අවශ්‍ය දේ ලබා දුන්නේය','10:46'],['අනුරාධපුර රාජධානියේ අවසන් පාලකයා','10:95']]],
+['vb1','පළමුවන විජයබාහු රජු','P',1055,1110,1,0,[['චෝලයන් පලවා හැර පොළොන්නරුව අගනුවර කළේය','10:41–42']]],
+['tiloka','තිලෝක සුන්දරී','P',null,null,0,0,[['පළමුවන විජයබාහු විවාහ කරගත් කාලිංග කුමරිය','10:47']]],
+['pb1','පළමුවන පරාක්‍රමබාහු රජු','P',1153,1186,1,0,[['විශාල ජලාශ හා වැව් ඉදි කළේය','10:49'],['“අහසින් වැටෙන එක දිය බිඳක්වත් ප්‍රයෝජනයට නොගෙන මුහුදට යාමට ඉඩ නොදිය යුතුය”','10:49']]],
+['nissanka','නිශ්ශංකමල්ල රජු','P',1187,1196,1,0,[['සෙල්ලිපි හා බදු/ඉඩම් පිළිබඳ තොරතුරු (තහවුරු කරන්න)','10:49, 74'],['ජලාශවල පක්ෂීන් නොමැරිය යුතු යැයි නීතියක් පැනවීය','10:83']]],
+['choda','චෝඩගංග','P',1196,1197,1,1,[['නිශ්ශංකමල්ලගේ බෑනා','10:96']]],
+['lila','ලීලාවතී රැජින','P',1197,1212,1,1,[['පළමුවන පරාක්‍රමබාහුගේ බිසව; තුන් වරක් බලයට පත් විය','10:96'],['පැරණි කාලයේ මෙරට පාලනය කළ රැජින','10:85']]],
+['sahasa','සාහසමල්ල','P',1200,1202,1,1,[['නිශ්ශංකමල්ලගෙන් පසු බලයට පත් වූ, චෝඩගංගයේ සහෝදරයා','10:96']]],
+['kalyan','කල්‍යාණවතී','P',1202,1208,1,1,[['නිශ්ශංකමල්ලගෙන් පසු බලයට පත් වූ බිසව','10:96']]],
+['magha','කාලිංග මාඝ','P',1215,1236,1,1,[['ක්‍රි.ව. 1215 දී පොළොන්නරුව ආක්‍රමණය කළ කාලිංග ජාතිකයා','10:96']]],
+['vb3','තෙවන විජයබාහු රජු','D',1232,1236,1,1,[['1232 දී දඹදෙණිය රාජධානිය පිහිටුවීය','10:97'],['දළදා/පාත්‍ර ධාතූන් රැක ගත්තේය','10:97']]],
+['pb2','දෙවන පරාක්‍රමබාහු රජු','D',1236,1270,1,0,[['‘කලිකාල සාහිත්‍ය සර්වඥ පණ්ඩිත’ උපාධි නාමය ලැබීය','10:98']]],
+['devapathi','දේවපතිරාජ','D',null,null,0,0,[['දෙවන පරාක්‍රමබාහු රජුගේ ඇමති','10:98']]],
+['chandra','චන්ද්‍රභානු','D',null,null,0,0,[['1247 සහ 1261 දී ලංකාව ආක්‍රමණය කළ ජාවක නායකයා','10:98']]],
+['vb4','සිව්වන විජයබාහු රජු (බෝසත් විජයබාහු)','D',1270,1272,1,1,[['1270 දී රජ වූ බෝසත් විජයබාහු','10:99']]],
+['bb1','පළමුවන භුවනෙකබාහු රජු','D',1272,1284,1,0,[['යාපහුව රාජධානිය කළේය','10:99'],['ඊජිප්තුවට තානාපති පිරිසක් යැවීය','10:99']]],
+['kulas','කුලශේඛර (පාණ්ඩ්‍ය රජු)','D',null,null,0,0,[['යාපහුවට පහර දී දළදා වහන්සේ ගෙන ගිය ඉන්දියාවේ පාණ්ඩ්‍ය රජු','10:99']]],
+['pb3','තෙවන පරාක්‍රමබාහු රජු','D',1287,1293,1,1,[['1287 දී දළදා වහන්සේ ඉන්දියාවෙන් නැවත ගෙන ආවේය','10:99']]],
+['bb2','දෙවන භුවනෙකබාහු රජු','D',1293,1302,1,1,[['කුරුණෑගල රාජධානියේ පළමු පාලකයා (1293)','10:99']]],
+['bb4','සිව්වන භුවනෙකබාහු රජු','G',1341,1351,1,1,[['1341 දී ගම්පොළ රාජධානිය පිහිටුවීය','10:100']]],
+['pb5','පස්වන පරාක්‍රමබාහු (දැදිගම)','G',null,null,1,0,[['ගම්පොළ රජ කළ රජෙක්','10:100']]],
+['vik3','තෙවන වික්‍රමබාහු','G',null,null,1,0,[['ගම්පොළ රජ කළ රජෙක්','10:100']]],
+['nalak','නිශ්ශංක අලකේශ්වර','G',null,null,0,0,[['කෝට්ටේ බලකොටුව ඉදි කළ ගම්පොළ රජුගේ ඇමති','10:100, 102']]],
+['valak','වීර අලකේශ්වර','G',null,null,0,0,[['ගම්පොළ/රයිගම පාලකයා; 1411 දී සිරකර චීනයට ගෙන යන ලදී','10:100, 102']]],
+['ibn','ඉබන් බතූතා','G',null,null,0,0,[['1344 දී යාපනයට පැමිණ ගම්පොළ රාජ්‍යය ගැන වාර්තා කළ අරාබි සංචාරකයා','10:100']]],
+['cheng','චෙන් හෝ (Cheng Ho)','G',null,null,0,0,[['1405, 1409, 1411 දී පැමිණි චීන සෙනෙවියා; යුංලෝ අධිරාජයා එවූවා','10:100, 102']]],
+['pb6','හයවන පරාක්‍රමබාහු රජු','K',1412,1467,1,0,[['1412 දී කෝට්ටේ රජ වී ශ්‍රේෂ්ඨ සාහිත්‍ය යුගය ඇති කළේය','10:102, 105']]],
+['jml','ජයමහලේන','K',null,null,0,0,[['හයවන පරාක්‍රමබාහුගේ පියා','10:102']]],
+['sun','සුනේත්‍රා දේවිය','K',null,null,0,0,[['හයවන පරාක්‍රමබාහුගේ මව','10:102']]],
+['sapumal','සපුමල් කුමරු','K',null,null,0,0,[['යාපනය ජය ගත් හයවන පරාක්‍රමබාහුගේ සෙන්පති/බෑනා','10:102'],['පසුව හයවන භුවනෙකබාහු ලෙස රජ විය',0]]],
+['vidagama','විදාගම මහා ස්ථවිර','K',null,null,0,0,[['හයවන පරාක්‍රමබාහුට රැකවරණය සැලසූ හිමි','10:102']]],
+['jothiya','ජෝතිය සිටුවරයා','K',null,null,0,0,[['කයිල්ල වැව පවත්වාගත් උඩරට සාමන්ත පාලකයා','10:102']]],
+['jb2','දෙවන ජයබාහු රජු','K',1467,1469,1,1,[['හයවන පරාක්‍රමබාහුගෙන් පසු රජ වූ, ඔහුගේ දියණියගේ පුත්','10:102']]],
+['bb6','හයවන භුවනෙකබාහු රජු','K',1469,1477,1,1,[['1469 දී කෝට්ටේ රජ විය','10:102']]],
+['vpb8','අටවන වීර පරාක්‍රමබාහු රජු','K',1490,1509,1,1,[['1490 දී කෝට්ටේ රජ විය; 1505 දී පෘතුගීසීන් පැමිණි කාලයේ රජු','10:102']]],
+['vkac','විජයකුලංකෙ ආර්ය චක්‍රවර්තී','J',null,null,1,0,[['යාපනය රාජධානිය ආරම්භ කළේය (වර්ෂ PDF හි නැත)','10:103']]],
+['mayad','මායාදුන්නේ රජු','S',1521,1581,1,1,[['ජයවීර බණ්ඩාරගේ මිත්‍ර සීතාවක රජු','10:106']]],
+['rs1','පළමුවන රාජසිංහ රජු','S',1581,1593,1,1,[['1580 දී උඩරට පාලනය කළ සීතාවක රජු','10:106']]],
+['ssv','සේනා සම්මත වික්‍රමබාහු රජු','U',1469,1511,1,1,[['උඩරට (මහනුවර) රාජධානියේ ආරම්භකයා','10:106']]],
+['jayaw','ජයවීර බණ්ඩාර රජු','U',1511,1551,1,0,[['සේනා සම්මත වික්‍රමබාහුගේ අනුප්‍රාප්තිකයා','10:106']]],
+['karali','කරලියද්දේ බණ්ඩාර','U',1551,1581,1,1,[['පෘතුගීසි හිතවාදී රජු','10:106']]],
+['kusum','කුසුමාසන දේවිය','U',null,null,0,0,[['දෝන කතිරිනා නමින් බෞතිස්ම ලද','10:106']]],
+['yama','යමසිංහ බණ්ඩාර','U',null,null,0,0,[['දොන් පිලිප් නමින් බෞතිස්ම ලද','10:106']]],
+['weeras','වීරසුන්දර බණ්ඩාර','U',null,null,0,0,[['පේරාදෙණියේ පාලකයා; පළමුවන රාජසිංහට උඩරට ආක්‍රමණයට උදව් කළේය','10:106']]],
+['vds1','පළමුවන විමලධර්මසූරිය රජු','U',1592,1604,1,0,[['කොණප්පු බණ්ඩාර ලෙස ඉපිද, දොන් ජුවන් නමින් බෞතිස්ම ලද','10:106–107'],['පෘතුගීසීන්ට පහර දී 1592 දී උඩරට රජ විය','10:107']]],
+['senarat','සෙනරත් රජු','U',1604,1635,1,0,[['1604 දී රජ විය','10:108']]],
+['rs2','දෙවන රාජසිංහ රජු','U',1635,1687,1,0,[['ලන්දේසීන්ගේ සහාය ලබා පෘතුගීසීන් පරාජය කළේය','10:109'],['1659 දී රොබට් නොක්ස් සිරභාරයට ගත්තේය','10:8']]],
+['knox','රොබට් නොක්ස්','U',null,null,0,0,[['ඉංග්‍රීසි නැව් කපිතාන්; An Historical Relation of the Island of Ceylon (1681) රචකයා','10:8']]],
+['vds2','දෙවන විමලධර්මසූරිය රජු','U',1687,1707,1,0,[['1687–1707 රජ කළේය','10:110']]],
+['naren','ශ්‍රී වීර පරාක්‍රම නරේන්ද්‍රසිංහ රජු','U',1707,1739,1,0,[['1707–1739 රජ කළේය','10:110']]],
+['srivij','ශ්‍රී විජය රාජසිංහ රජු','U',1739,1747,1,0,[['නායක්කර් වංශයේ පළමු රජු','10:110']]],
+['kirti','කීර්ති ශ්‍රී රාජසිංහ රජු','U',1747,1781,1,0,[['සියම් උපාලි හිමි ගෙන්වා උපසම්පදාව පිහිටුවීය','10:111'],['1762 දී ඉංග්‍රීසි දූත ජෝන් පයිබස් පැමිණියේ මෙම රජුගේ කාලයේය','11:22']]],
+['upali','උපාලි හිමි','U',null,null,0,0,[['1753 දී සියමෙන් පැමිණි භික්ෂු නායකයා (තහවුරු කරන්න)','10:111']]],
+['weliwita','වැලිවිට සරණංකර හිමි','U',null,null,0,0,[['සංඝරාජ ලෙස සේවය කළ හිමි (තහවුරු කරන්න)','10:111']]],
+['rajadhi','රාජාධි රාජසිංහ රජු','U',1781,1798,1,0,[['1795 දී ඉංග්‍රීසි දූත රොබට් ඇන්ඩෲස් හමු විය','11:22']]],
+['srivik','ශ්‍රී වික්‍රම රාජසිංහ රජු','U',1798,1815,1,0,[['පෙර නම කන්නසාමි','11:27'],['1815 දී ඉංග්‍රීසීන් විසින් වෙල්ලෝරයට යවන ලද අවසන් රජු','10:111']]],
+['muttu','මුත්තුසාමි','U',null,null,0,0,[['උඩරට සිංහාසනය ඉල්ලූ, ඉංග්‍රීසීන් වෙත පලා ගිය ආරවුල්කරු','11:27, 28']]]
+];
+/* a, b, role of a as seen from b, role of b as seen from a, page (0 = extra) */
+const R=[
+['kavan','dutu','පියා','පුත්‍රයා','10:40'],['dutu','saliya','පියා','පුත්‍රයා','10:85'],['saliya','asokam','ස්වාමිපුරුෂයා','බිරිඳ','10:85'],
+['dutu','elara','ජය ගත් රජු','පරාජිත පාලකයා','10:40–41'],['ashoka','devanam','මිත්‍ර අධිරාජයා','මිත්‍ර රජු','10:37'],
+['mihindu','devanam','බුදුදහම දුන් හිමි','බුදුදහම ලැබූ රජු','10:37'],['ashoka','mihindu','පියා','පුත්‍රයා',0],['ashoka','sanga','පියා','දියණිය',0],['mihindu','sanga','සහෝදරයා','සහෝදරිය',0],
+['vb1','tiloka','ස්වාමිපුරුෂයා','බිසව','10:47'],['pb1','lila','ස්වාමිපුරුෂයා','බිසව','10:96'],
+['nissanka','choda','මාමා','බෑනා','10:96'],['choda','sahasa','සහෝදරයා','සහෝදරයා','10:96'],['nissanka','kalyan','ස්වාමිපුරුෂයා','බිසව','10:96'],
+['vb3','pb2','පියා','පුත්‍රයා',0],['pb2','vb4','පියා','පුත්‍රයා',0],['devapathi','pb2','ඇමති','රජු','10:98'],
+['chandra','pb2','ආක්‍රමණිකයා','ආක්‍රමණයට ලක් වූ රජු','10:98'],['kulas','bb1','ආක්‍රමණිකයා','ආක්‍රමණයට ලක් වූ රජු','10:99'],
+['pb3','kulas','දළදාව ආපසු ගෙන ආ රජු','දළදාව ගෙන ගිය රජු','10:99'],['cheng','valak','සිරකර ගෙන ගිය සෙනෙවියා','සිරකර ගෙන ගිය පාලකයා','10:100, 102'],
+['jml','pb6','පියා','පුත්‍රයා','10:102'],['sun','pb6','මව','පුත්‍රයා','10:102'],['jml','sun','ස්වාමිපුරුෂයා','බිරිඳ','10:102'],
+['sapumal','pb6','සෙන්පති / බෑනා','රජු','10:102'],['sapumal','bb6','එම පුද්ගලයාම','එම පුද්ගලයාම',0],
+['vidagama','pb6','ආරක්ෂක හිමි','රැකවරණය ලැබූ රජු','10:102'],['pb6','jb2','සීයා','මුනුබුරා (දියණියගේ පුත්)','10:102'],['jothiya','pb6','සාමන්ත පාලකයා','සමකාලීන රජු','10:102'],
+['jayaw','karali','පියා','පුත්‍රයා','10:106'],['karali','kusum','පියා','දියණිය','10:106'],['karali','yama','මාමා','බෑනා','10:106'],
+['weeras','vds1','පියා','පුත්‍රයා','10:106–107'],['weeras','rs1','උදව් කළ පාලකයා','උදව් ලැබූ රජු','10:106'],['mayad','jayaw','මිත්‍ර රජු','මිත්‍ර රජු','10:106'],
+['mayad','rs1','පියා','පුත්‍රයා',0],['vds1','kusum','ස්වාමිපුරුෂයා','බිසව',0],['vds1','senarat','සහෝදරයා','සහෝදරයා','10:108'],
+['senarat','kusum','ස්වාමිපුරුෂයා','බිසව',0],['senarat','rs2','පියා','පුත්‍රයා',0],['kusum','rs2','මව','පුත්‍රයා',0],
+['rs2','knox','සිරභාරයට ගත් රජු','සිරකරු','10:8'],['rs2','vds2','පියා','පුත්‍රයා',0],['vds2','naren','පියා','පුත්‍රයා',0],
+['naren','srivij','මස්සිනා','මස්සිනා',0],['srivij','kirti','මස්සිනා','මස්සිනා',0],['kirti','rajadhi','සහෝදරයා','සහෝදරයා',0],
+['kirti','upali','ගෙන්වූ රජු','ගෙන්වාගත් හිමි','10:111'],['weliwita','kirti','සංඝරාජ හිමි','සමකාලීන රජු',0],
+['muttu','srivik','සිංහාසනය ඉල්ලූ ආරවුල්කරු','ප්‍රතිවාදී රජු','11:27, 28']];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const PP=P.map(r=>({id:r[0],n:r[1],k:r[2],s:r[3],e:r[4],r:!!r[5],x:!!r[6],d:r[7]}));
+const BY=Object.fromEntries(PP.map(p=>[p.id,p]));
+const fy=y=>y<0?'ක්‍රි.පූ. '+(-y):'ක්‍රි.ව. '+y;
+const span=p=>p.s==null?'වර්ෂ PDF හි නැත':fy(p.s)+' – '+(p.e<0&&p.s<0?(-p.e):p.e);
+const rulers=PP.filter(p=>p.r&&p.s!=null).sort((a,b)=>a.s-b.s);
+function kingdomRulers(k){return PP.filter(p=>p.k===k&&p.r).sort((a,b)=>(a.s??1e9)-(b.s??1e9))}
+function rels(id){const out=[];R.forEach(([a,b,ra,rb,pg])=>{if(a===id)out.push({id:b,role:rb,pg});else if(b===id)out.push({id:a,role:ra,pg})});
+ const p=BY[id];if(p.r&&p.s!=null){const kr=kingdomRulers(p.k).filter(x=>x.s!=null),i=kr.indexOf(p);
+  if(i>0&&!out.some(o=>o.id===kr[i-1].id))out.push({id:kr[i-1].id,role:'පෙර රජු',pg:'seq'});
+  if(i<kr.length-1&&!out.some(o=>o.id===kr[i+1].id))out.push({id:kr[i+1].id,role:'ඊළඟ රජු',pg:'seq'})}
+ return out}
+let sel='pb6',on=new Set(KS.map(k=>k.k)),q='',only=false;
+
+/* timeline: piecewise scale, after AD 1000 widened */
+const X0=-560,X1=1000,X2=1820,SPLIT=.36;
+const sx=(y,W)=>y<X1?(y-X0)/(X1-X0)*SPLIT*W:(SPLIT+(y-X1)/(X2-X1)*(1-SPLIT))*W;
+const lanes={A:0,P:0,D:0,G:0,K:0,U:1,S:2};
+function drawTL(){const s=$('#tl'),W=s.clientWidth,H=s.clientHeight,L=14,Rr=14,w=W-L-Rr,top=8,bh=26,gap=6;let h='';
+ const x=y=>L+sx(y,w);
+ KS.filter(k=>k.s!=null).forEach(k=>{const ly=top+lanes[k.k]*(bh+gap),x0=x(k.s),x1=x(k.e),op=on.has(k.k)?1:.18;
+  h+=`<rect x="${x0}" y="${ly}" width="${Math.max(3,x1-x0)}" height="${bh}" rx="7" fill="${k.c}" opacity="${op}"/>`;
+  const short=k.k==='D'?'දඹ.–කුරු.':k.n.split(' ')[0];if(x1-x0>short.length*7.2+10)h+=`<text class="kl" x="${x0+8}" y="${ly+18}" opacity="${op}">${esc(short)}</text>`});
+ const ay=top+3*(bh+gap)+54;
+ h+=`<line x1="${L}" x2="${L+w}" y1="${ay}" y2="${ay}" stroke="var(--line)" stroke-width="2"/>`;
+ h+=`<line x1="${x(X1)}" x2="${x(X1)}" y1="${top}" y2="${ay+6}" stroke="var(--x)" stroke-dasharray="3 4"/>`;
+ const ticks=W<560?[-500,0,500,1000,1200,1400,1600,1815]:W<1000?[-500,0,500,1000,1100,1200,1300,1400,1500,1600,1700,1815]:[-500,-250,0,250,500,750,1000,1100,1200,1300,1400,1500,1600,1700,1815];
+ ticks.forEach((t,i)=>{const tx=x(t);h+=`<line x1="${tx}" x2="${tx}" y1="${ay}" y2="${ay+5}" stroke="var(--x)"/><text x="${tx}" y="${ay+22}" text-anchor="${i===0?'start':i===ticks.length-1?'end':'middle'}">${t<0?'ක්‍රි.පූ.'+(-t):t}</text>`});
+ rulers.forEach(p=>{if(!on.has(p.k))return;const cx=x((p.s+p.e)/2),cy=ay-14,me=p.id===sel;
+  h+=`<circle class="dot" data-id="${p.id}" cx="${cx}" cy="${cy}" r="${me?8:5}" fill="${KM[p.k].c}" stroke="${me?'var(--acc)':'#fff'}" stroke-width="${me?3:1.5}"><title>${esc(p.n)} · ${esc(span(p))}</title></circle>`});
+ const p=BY[sel];if(p.r&&p.s!=null&&on.has(p.k)){const cx=x((p.s+p.e)/2);const lbl=p.n.length>22?p.n.slice(0,21)+'…':p.n;const anc=cx<W*.2?'start':cx>W*.8?'end':'middle';
+  h+=`<text x="${cx}" y="${ay-30}" text-anchor="${anc}" style="font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px">${esc(lbl)}</text>`}
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=h}
+const ro1=new ResizeObserver(drawTL);ro1.observe($('#tl'));
+
+function chips(){$('#chips').innerHTML=KS.map(k=>`<button class="chip" data-k="${k.k}" aria-pressed="${on.has(k.k)}"><b style="background:${k.c}"></b>${esc(k.n)}</button>`).join('')}
+function list(){const ql=q.trim();let n=0;
+ $('#list').innerHTML=KS.filter(k=>on.has(k.k)).map(k=>{const items=PP.filter(p=>p.k===k.k&&(!only||p.r)&&(!ql||p.n.includes(ql))).sort((a,b)=>(b.r-a.r)||((a.s??1e9)-(b.s??1e9)));
+  if(!items.length)return '';let i=0;
+  return `<div class="grp"><div class="gh"><b style="background:${k.c}"></b><h3>${esc(k.n)}</h3><span>${k.s==null?'':fy(k.s)+' – '+k.e+' (ආසන්න)'}</span></div>`+items.map(p=>{n++;const num=p.r?++i:'';
+   return `<button class="row${p.r?'':' p'}" data-id="${p.id}" aria-current="${p.id===sel}"><span class="n" style="background:${k.c}">${num||'•'}</span><span>${esc(p.n)}</span><span class="y">${p.r?esc(p.s==null?'—':span(p)):'සම්බන්ධ පුද්ගලයා'}</span></button>`}).join('')+'</div>'}).join('')||'<p>ගැළපෙන නමක් නැත.</p>'}
+function detail(){const p=BY[sel],k=KM[p.k],rs=rels(sel);
+ const kr=rulers,gi=kr.indexOf(p);
+ $('#det').innerHTML=`<div class="dh"><div><h2>${esc(p.n)}</h2><span class="kb" style="background:${k.c}">${esc(k.n)} ${p.r?'· රජ/පාලක':'· සම්බන්ධ පුද්ගලයා'}</span>
+  <div class="yr">${p.r?esc(span(p))+(p.s!=null?(p.x?'<span class="tag x">අමතර වර්ෂ</span>':'<span class="tag pdf">PDF</span>'):''):''}</div></div>
+  <div class="nav"><button id="pv" ${gi>0?'':'disabled'} aria-label="පෙර රජු">← පෙර</button><button id="nx" ${gi>=0&&gi<kr.length-1?'':'disabled'} aria-label="ඊළඟ රජු">ඊළඟ →</button></div></div>
+  <div class="map" id="map"><svg id="msvg"></svg><div id="nodes"></div>${rs.length?'':'<div class="empty">PDF හි මෙම පුද්ගලයාට සම්බන්ධතා සඳහන් නැත</div>'}</div>
+  <div class="sec"><h3>වැදගත් කරුණු</h3><ul class="dd">${p.d.map(([t,pg])=>`<li>${esc(t)} ${pg?'<small>· පිටුව '+esc(pg)+'</small>':'<span class="tag x">අමතර</span>'}</li>`).join('')}</ul></div>
+  ${rs.length?`<div class="sec"><h3>සම්බන්ධතා</h3><div class="rl">${rs.map(r=>`<button data-id="${r.id}"><b>${esc(BY[r.id].n)}</b><span>${esc(r.role)} ${r.pg==='seq'?'':r.pg?'<span class="tag pdf">'+esc(r.pg)+'</span>':'<span class="tag x">අමතර</span>'}</span></button>`).join('')}</div></div>`:''}`;
+ drawMap()}
+function drawMap(){const m=$('#map');if(!m)return;const W=m.clientWidth,H=m.clientHeight,rs=rels(sel),p=BY[sel];
+ const nw=Math.max(92,Math.min(150,W*.25)),cx=W/2,cy=H/2,rx=Math.max(60,W/2-nw/2-10),ry=H/2-42;
+ let lines='',nodes=`<button class="node me" style="left:${cx}px;top:${cy}px;width:${nw*1.2}px"><small>${p.r?'රජු / පාලක':'පුද්ගලයා'}</small><b>${esc(p.n)}</b></button>`;
+ rs.forEach((r,i)=>{const a=-Math.PI/2+i*2*Math.PI/rs.length,nx=cx+rx*Math.cos(a),ny=cy+ry*Math.sin(a),o=BY[r.id],c=KM[o.k].c;
+  const dash=r.pg==='seq'?'2 6':r.pg?'':'6 5';
+  lines+=`<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="${r.pg==='seq'?'var(--x)':c}" stroke-width="${r.pg&&r.pg!=='seq'?2.5:2}" stroke-dasharray="${dash}" opacity=".8"/>`;
+  nodes+=`<button class="node" data-id="${o.id}" style="left:${nx}px;top:${ny}px;width:${nw}px;border-top:3px solid ${c}"><small>${esc(r.role)}</small><b>${esc(o.n)}</b></button>`});
+ $('#msvg').setAttribute('viewBox',`0 0 ${W} ${H}`);$('#msvg').innerHTML=lines;$('#nodes').innerHTML=nodes}
+let ro2=null;
+function pick(id,scroll){if(!BY[id])return;sel=id;if(!on.has(BY[id].k)){on.add(BY[id].k);chips()}
+ drawTL();list();detail();
+ if(ro2)ro2.disconnect();ro2=new ResizeObserver(drawMap);ro2.observe($('#map'));
+ if(scroll&&innerWidth<=860)$('#det').scrollIntoView({behavior:'smooth',block:'start'});
+ try{history.replaceState(null,'','#'+id)}catch(e){}}
+function step(d){const i=rulers.indexOf(BY[sel]);const j=i<0?0:i+d;if(rulers[j])pick(rulers[j].id)}
+
+document.addEventListener('click',e=>{const t=e.target.closest('[data-id],[data-k],#pv,#nx');if(!t)return;
+ if(t.id==='pv')step(-1);else if(t.id==='nx')step(1);
+ else if(t.dataset.k){const k=t.dataset.k;if(on.has(k)&&on.size>1)on.delete(k);else on.add(k);chips();drawTL();list()}
+ else pick(t.dataset.id,!t.classList.contains('node'))});
+$('#q').addEventListener('input',e=>{q=e.target.value;list()});
+$('#only').addEventListener('change',e=>{only=e.target.checked;list()});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1)});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(BY[h]&&h!==sel)pick(h)});
+chips();const h0=location.hash.slice(1);pick(BY[h0]?h0:'pb6');
+}
+</script>
+</body>
+</html>
