@@ -86,7 +86,8 @@ header p{margin:8px 0 0;color:#d4eef0;max-width:62ch}
 .sec h3{font-size:18px;margin-bottom:6px}
 .rl{display:grid;gap:6px}
 .rl button{display:flex;justify-content:space-between;gap:10px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 12px;min-height:44px;align-items:center}
-.rl button span{color:var(--mute);font-size:14px;white-space:nowrap}
+.rl button{flex-wrap:wrap}
+.rl button span{color:var(--mute);font-size:14px;text-align:right}
 ul.dd{margin:0;padding-left:20px}
 ul.dd li{margin:4px 0}
 ul.dd small{color:var(--mute);white-space:nowrap}
@@ -102,7 +103,7 @@ ul.dd small{color:var(--mute);white-space:nowrap}
   <div>
    <h1>ශ්‍රී ලංකා රාජාවලිය</h1>
    <p>අනුරාධපුරයේ සිට මහනුවර දක්වා රජවරුන් වර්ෂ අනුව. රජෙකු තෝරා ඔහුගේ කාලය, වැදගත් සිදුවීම් සහ පවුල්/සම්බන්ධතා සිතියම බලන්න. 10 සහ 11 ශ්‍රේණි ඉතිහාස විෂය නිර්දේශයට අනුව.</p>
-   <a class="xlink" href="index.html">← ඉතිහාස ප්‍රශ්නෝත්තරයට</a>
+   <a class="xlink" href="https://drcjayawardena.github.io/history-mcq-10-11/">← ඉතිහාස ප්‍රශ්නෝත්තරයට</a>
   </div>
   <div class="legend"><span><i></i>PDF / පෙළපොතෙන්</span><span><i class="d"></i>අමතර තොරතුරු — පෙළපොතෙන් තහවුරු කරන්න</span></div>
  </div>
@@ -275,7 +276,7 @@ function drawTL(){const s=$('#tl'),W=s.clientWidth,H=s.clientHeight,L=14,Rr=14,w
  const ay=top+3*(bh+gap)+54;
  h+=`<line x1="${L}" x2="${L+w}" y1="${ay}" y2="${ay}" stroke="var(--line)" stroke-width="2"/>`;
  h+=`<line x1="${x(X1)}" x2="${x(X1)}" y1="${top}" y2="${ay+6}" stroke="var(--x)" stroke-dasharray="3 4"/>`;
- const ticks=W<560?[-500,0,500,1000,1200,1400,1600,1815]:W<1000?[-500,0,500,1000,1100,1200,1300,1400,1500,1600,1700,1815]:[-500,-250,0,250,500,750,1000,1100,1200,1300,1400,1500,1600,1700,1815];
+ const ticks=W<420?[-500,1000,1200,1400,1600,1815]:W<560?[-500,500,1000,1200,1400,1600,1815]:W<1000?[-500,0,500,1000,1100,1200,1300,1400,1500,1600,1700,1815]:[-500,-250,0,250,500,750,1000,1100,1200,1300,1400,1500,1600,1700,1815];
  ticks.forEach((t,i)=>{const tx=x(t);h+=`<line x1="${tx}" x2="${tx}" y1="${ay}" y2="${ay+5}" stroke="var(--x)"/><text x="${tx}" y="${ay+22}" text-anchor="${i===0?'start':i===ticks.length-1?'end':'middle'}">${t<0?'ක්‍රි.පූ.'+(-t):t}</text>`});
  rulers.forEach(p=>{if(!on.has(p.k))return;const cx=x((p.s+p.e)/2),cy=ay-14,me=p.id===sel;
   h+=`<circle class="dot" data-id="${p.id}" cx="${cx}" cy="${cy}" r="${me?8:5}" fill="${KM[p.k].c}" stroke="${me?'var(--acc)':'#fff'}" stroke-width="${me?3:1.5}"><title>${esc(p.n)} · ${esc(span(p))}</title></circle>`});
@@ -299,10 +300,15 @@ function detail(){const p=BY[sel],k=KM[p.k],rs=rels(sel);
   <div class="sec"><h3>වැදගත් කරුණු</h3><ul class="dd">${p.d.map(([t,pg])=>`<li>${esc(t)} ${pg?'<small>· පිටුව '+esc(pg)+'</small>':'<span class="tag x">අමතර</span>'}</li>`).join('')}</ul></div>
   ${rs.length?`<div class="sec"><h3>සම්බන්ධතා</h3><div class="rl">${rs.map(r=>`<button data-id="${r.id}"><b>${esc(BY[r.id].n)}</b><span>${esc(r.role)} ${r.pg==='seq'?'':r.pg?'<span class="tag pdf">'+esc(r.pg)+'</span>':'<span class="tag x">අමතර</span>'}</span></button>`).join('')}</div></div>`:''}`;
  drawMap()}
-function drawMap(){const m=$('#map');if(!m)return;const W=m.clientWidth,H=m.clientHeight,rs=rels(sel),p=BY[sel];
- const nw=Math.max(92,Math.min(150,W*.25)),cx=W/2,cy=H/2,rx=Math.max(60,W/2-nw/2-10),ry=H/2-42;
- let lines='',nodes=`<button class="node me" style="left:${cx}px;top:${cy}px;width:${nw*1.2}px"><small>${p.r?'රජු / පාලක':'පුද්ගලයා'}</small><b>${esc(p.n)}</b></button>`;
- rs.forEach((r,i)=>{const a=-Math.PI/2+i*2*Math.PI/rs.length,nx=cx+rx*Math.cos(a),ny=cy+ry*Math.sin(a),o=BY[r.id],c=KM[o.k].c;
+function drawMap(){const m=$('#map');if(!m)return;const W=m.clientWidth,rs=rels(sel),p=BY[sel];
+ const narrow=W<520;let H,pos=[],cx,cy,nw,cw;
+ if(narrow){nw=Math.min(150,(W-36)/2);cw=Math.min(W-40,200);cx=W/2;cy=52;const rows=Math.ceil(rs.length/2);H=Math.max(200,124+rows*84);
+  rs.forEach((r,i)=>{const col=rs.length===1?.5:(i%2?.75:.25);pos.push([W*col,140+Math.floor(i/2)*84])})}
+ else{H=400;nw=Math.max(110,Math.min(150,W*.24));cw=nw*1.2;cx=W/2;cy=H/2;const rx=Math.max(60,W/2-nw/2-10),ry=H/2-42;
+  rs.forEach((r,i)=>{const a=-Math.PI/2+i*2*Math.PI/rs.length;pos.push([cx+rx*Math.cos(a),cy+ry*Math.sin(a)])})}
+ m.style.height=H+'px';
+ let lines='',nodes=`<button class="node me" style="left:${cx}px;top:${cy}px;width:${cw}px"><small>${p.r?'රජු / පාලක':'පුද්ගලයා'}</small><b>${esc(p.n)}</b></button>`;
+ rs.forEach((r,i)=>{const [nx,ny]=pos[i],o=BY[r.id],c=KM[o.k].c;
   const dash=r.pg==='seq'?'2 6':r.pg?'':'6 5';
   lines+=`<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="${r.pg==='seq'?'var(--x)':c}" stroke-width="${r.pg&&r.pg!=='seq'?2.5:2}" stroke-dasharray="${dash}" opacity=".8"/>`;
   nodes+=`<button class="node" data-id="${o.id}" style="left:${nx}px;top:${ny}px;width:${nw}px;border-top:3px solid ${c}"><small>${esc(r.role)}</small><b>${esc(o.n)}</b></button>`});
